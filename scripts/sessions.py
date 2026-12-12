@@ -92,12 +92,13 @@ def section_titles(r):
 def page(r, row):
     i = r["id"]
     result = r["outcome"]
+    origin = "Project and literature" if r["origin"] == "Both" else r["origin"]
     links = [f"[Problem {i}](../../problems/{i}.md)", "[All sessions](../README.md)",
              "[Summary PDF](report.pdf)", "[Detailed notes](notes.md)"]
     if result in SOLVED or result == "Candidate":
         links.append("[Full argument](proof.md)")
     lines = [" · ".join(links), "", f"# {i} · {row['problem']}", "",
-             f"**{result}** · {r['date']} · GPT-6.3 Astra · {duration(r)} elapsed · {r['origin']}", ""]
+             f"**{result}** · {r['date']} · GPT-6.3 Astra · {duration(r)} elapsed · {origin}", ""]
     if result == "Interrupted":
         lines += ["**Session interrupted**", "", r["interruption"], ""]
     if result in SOLVED:

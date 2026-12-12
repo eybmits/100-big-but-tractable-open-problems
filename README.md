@@ -8,7 +8,7 @@ Our goal is to solve these 100 problems. Each day, GPT-6.3 Astra tackles one que
 | :---: | :---: | :---: | :---: | :---: |
 | **98** | **2** | **0 / 100** | **3** | **0 / 100** |
 
-**[Daily research reports](research/README.md)** · 0 of 100 sessions recorded · [Session protocol](research/PROTOCOL.md)
+**[Daily research reports](research/README.md)** · 1 of 100 sessions recorded · [Latest PDF](research/001/report.pdf) · [Session protocol](research/PROTOCOL.md)
 
 [How we coordinate AI research](RESEARCH.md) · [Replay the Lean proofs](lean/README.md) · [Tracker CSV](data/tracker.csv) · [Build history](https://github.com/eybmits/100-big-but-tractable-open-problems/actions/workflows/check.yml)
 
@@ -40,7 +40,7 @@ Select a problem for its question, motivation, research history, sources and nex
 
 | ID | Problem | Status | Written proof | Lean 4 |
 | ---: | --- | --- | --- | --- |
-| 001 | [Lehmer's Mahler-measure problem](problems/001.md) | 🟠 Open | — | — |
+| 001 | [Lehmer's Mahler-measure problem](problems/001.md) | 🟠 Open | [🔹 Partial](proofs/001.md) | — |
 | 002 | [Erdős–Straus conjecture](problems/002.md) | 🟠 Open (disputed claim) | [🔹 Partial](proofs/002.md) | [🔹 Partial](lean/OpenProblems/ErdosStraus.lean) |
 | 003 | [Lonely runner conjecture](problems/003.md) | 🟠 Open | — | — |
 | 004 | [Littlewood conjecture](problems/004.md) | 🟠 Open | — | — |
