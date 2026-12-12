@@ -1,0 +1,9 @@
+name = "open_problems"
+version = "0.1.0"
+defaultTargets = ["OpenProblems"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "OpenProblems"

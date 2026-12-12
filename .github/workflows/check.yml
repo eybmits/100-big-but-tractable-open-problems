@@ -1,0 +1,29 @@
+name: Check the index and Lean proofs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 scripts/index.py --check
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+          build: "true"
+      - name: Replay the Lean proofs and inspect their axioms
+        working-directory: lean
+        run: |
+          lake env leanchecker OpenProblems
+          python3 ../scripts/check_axioms.py
+        shell: bash
