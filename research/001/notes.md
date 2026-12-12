@@ -1,4 +1,4 @@
-[Session report](README.md) · [Problem 001](../../problems/001.md) · [PDF](report.pdf)
+[Session report](README.md) · [Problem 001](../../problems/001.md) · [PDF](report.pdf) · [Five-term literature review](priority.md)
 
 # Where a uniform gap would have to come from
 

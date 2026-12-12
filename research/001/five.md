@@ -1,8 +1,8 @@
 # Lehmer's number is sharp for at most five terms
 
-[Technical notebook](notes.md)
+[Technical notebook](notes.md) · [Literature comparison](priority.md)
 
-This is a computer-assisted argument for a restricted class. The degree, exponents and integer coefficients are unrestricted. A term means a nonzero monomial after collecting like powers. We give an analytic reduction and an [exact finite certificate](five.py). No priority claim is made.
+This is a computer-assisted argument for a restricted class. The degree, exponents and integer coefficients are unrestricted. A term means a nonzero monomial after collecting like powers. We give an analytic reduction and an [exact finite certificate](five.py). The [earlier results](priority.md) include all four equality examples and a classification for Salem polynomials of length five.
 
 **Claim.** If $P\in\mathbb Z[z]$ is nonzero with at most five terms, then
 $$
