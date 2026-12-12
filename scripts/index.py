@@ -9,6 +9,8 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+import sessions
+
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "data/2026-12-11.csv"
 FIELDS = {
@@ -99,7 +101,7 @@ def cells(r, prefix=""):
     return f"{status} | {proof} | {lean}"
 
 
-def homepage(rows):
+def homepage(rows, entries):
     counts = Counter(r["field"] for r in rows)
     closed = sum(r["status"] in RESOLVED for r in rows)
     opened = sum(r["status"] == "Open" for r in rows)
@@ -108,13 +110,19 @@ def homepage(rows):
     reviews = [f"[{r['id']} · {r['problem']}](problems/{r['id']}.md)"
                for r in rows if r["status"] == "Review pending"]
     pending = "**To review** · " + " · ".join(reviews) if reviews else ""
+    latest = ""
+    if entries:
+        last = list(entries)[-1]
+        latest = f" · [Latest PDF](research/{last}/report.pdf)"
     tops = [NOTICE, """
 # <img src="assets/100-open-problems.png" alt="100 Big but Tractable Open Problems" width="100%">
 
-Our goal is to solve these 100 problems. We plan to coordinate AI agents to develop proofs, search for counterexamples and independently check proposed arguments. For each result, we want a written proof that a reader can follow and a Lean formalization that anyone can rerun.
+Our goal is to solve these 100 problems. Each day, GPT-6.3 Astra tackles one question for up to three hours. Separate agents develop proofs, look for counterexamples and challenge proposed solutions. For each result, we want a written proof that a reader can follow and a Lean formalization that anyone can rerun.
 """, f"""| 🟠 Open | 🟡 Review pending | ✅ Solved | 🔹 Lean · partial | ✅ Lean · full |
 | :---: | :---: | :---: | :---: | :---: |
 | **{opened}** | **{len(reviews)}** | **{closed} / {len(rows)}** | **{partial}** | **{complete} / {len(rows)}** |
+
+**[Daily research reports](research/README.md)** · {len(entries)} of {len(rows)} sessions recorded{latest} · [Session protocol](research/PROTOCOL.md)
 
 [How we coordinate AI research](RESEARCH.md) · [Replay the Lean proofs](lean/README.md) · [Tracker CSV](data/tracker.csv) · [Build history]({URL}/actions/workflows/check.yml)
 
@@ -154,7 +162,7 @@ Select a problem for its question, motivation, research history, sources and nex
     return "\n".join(tops).strip() + "\n"
 
 
-def problem(r):
+def problem(r, entry):
     ident, field = r["id"], r["field"]
     idx = int(ident)
     nav = ["[All problems](../README.md#all-100-problems)",
@@ -165,7 +173,15 @@ def problem(r):
         nav.append(f"[{idx+1:03d} →]({idx+1:03d}.md)")
     parts = [NOTICE, "", " · ".join(nav), "", f"# {ident} · {r['problem']}", "",
              "| Status | Written proof | Lean 4 |", "| --- | --- | --- |", f"| {cells(r, '../')} |",
-             "", "## The question", "", "> " + escape(r["question"], quote=False), ""]
+             ""]
+    if entry:
+        parts += [
+            f"**Research session · {entry['date']} · {entry['outcome']}**", "",
+            entry["finding"], "",
+            f"[Summary PDF](../research/{ident}/report.pdf) · "
+            f"[Research log](../research/{ident}/README.md) · "
+            f"[Technical notes](../research/{ident}/notes.md)", ""]
+    parts += ["## The question", "", "> " + escape(r["question"], quote=False), ""]
     if r["note"]:
         parts.extend([r["note"], ""])
     parts.extend(["### Why it matters", "", escape(r["why"], quote=False), ""])
@@ -174,7 +190,8 @@ def problem(r):
         if r["lean"]:
             parts.extend([f"[`{r['module']}.{r['theorem']}`](../lean/OpenProblems/{r['module']}.lean)"
                           " · [How to replay](../lean/README.md)", ""])
-    parts.extend(["## Suggested next step", "", r["next_step"], "",
+    next_step = entry["next_step"] if entry else r["next_step"]
+    parts.extend(["## Suggested next step", "", next_step, "",
                   "## Literature snapshot · 11 December 2026", "",
                   f"**{r['baseline']}** · [{r['label']}]({r['url']})", "",
                   "> " + escape(r["progress"], quote=False), "",
@@ -190,7 +207,7 @@ def verify_links(files):
         body = path.read_text(encoding="utf-8")
         for href in re.findall(r"\]\(([^)]+)\)|<img src=\"([^\"]+)\"", body):
             link = href[0] or href[1]
-            if link.startswith("https://"):
+            if link.startswith(("https://", "http://")):
                 continue
             name, _, fragment = link.partition("#")
             target = (path.parent / name).resolve() if name else path
@@ -206,8 +223,12 @@ def main():
     parser.add_argument("--check", action="store_true", help="check the generated files without writing")
     args = parser.parse_args()
     rows = read_data()
-    pages = {ROOT / "README.md": homepage(rows)}
-    pages.update({ROOT / f"problems/{r['id']}.md": problem(r) for r in rows})
+    entries = sessions.archive(rows)
+    pages = {ROOT / "README.md": homepage(rows, entries),
+             ROOT / "research/README.md": sessions.directory(rows, entries)}
+    for ident, entry in entries.items():
+        pages[ROOT / f"research/{ident}/README.md"] = sessions.page(entry, rows[int(ident)-1])
+    pages.update({ROOT / f"problems/{r['id']}.md": problem(r, entries.get(r["id"])) for r in rows})
     for path, body in pages.items():
         if args.check:
             require(path.exists() and path.read_text(encoding="utf-8") == body, f"Regenerate {path}")
@@ -215,7 +236,7 @@ def main():
             path.parent.mkdir(exist_ok=True, parents=True)
             path.write_text(body, encoding="utf-8")
     require({p.stem for p in (ROOT / "problems").glob("*.md")} == set(IDS), "Unexpected problem pages")
-    verify_links(list(pages) + [ROOT / "RESEARCH.md", ROOT / "lean/README.md"]
+    verify_links(list(pages) + [ROOT / "RESEARCH.md", ROOT / "research/PROTOCOL.md", ROOT / "lean/README.md"]
                  + list((ROOT / "proofs").glob("*.md")))
     print(f"Verified {len(rows)} problems in {len(FIELDS)} fields, local links and proof references.")
 
