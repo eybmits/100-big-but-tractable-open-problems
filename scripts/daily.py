@@ -49,7 +49,7 @@ def describe(s, t):
                 checkpoints=len(s["attempts"]), folder=f".daily/{s['id']}")
 
 
-def status(rows, entries, t, begin=False):
+def status(rows, entries, t, begin=False, early=False):
     today = t.astimezone(BERLIN).date().isoformat()
     if CURRENT.is_file():
         s = load(CURRENT)
@@ -59,7 +59,13 @@ def status(rows, entries, t, begin=False):
             return describe(s, t)
     if len(entries) == len(rows):
         return {"phase": "COMPLETE"}
-    if entries and list(entries.values())[-1]["date"] >= today:
+    last = next(reversed(entries.values()))["date"] if entries else ""
+    slot = today
+    if early:
+        slot = (t + BUDGET).astimezone(BERLIN).date().isoformat()
+        ensure(begin and last == today and slot > today,
+               "An early start requires today's report and a window crossing Berlin midnight.")
+    elif last >= today:
         return {"phase": "DONE_TODAY"}
     row = rows[len(entries)]
     i = row["id"]
@@ -72,7 +78,9 @@ def status(rows, entries, t, begin=False):
                    "First reconcile the working tree, HEAD and origin/main. Preserve unrelated work.")
     folder = STATE / i
     folder.mkdir(exist_ok=True)
-    s = dict(id=i, date=today, started=t.isoformat(), model=MODEL, attempts=[])
+    s = dict(id=i, date=slot, started=t.isoformat(), model=MODEL, attempts=[])
+    if early:
+        s["early_start"] = True
     if not (folder / "summary.json").exists():
         write_json(folder / "summary.json", dict(
             outcome="Open", origin="Project", question="", finding="", methods="", checks="",
@@ -192,7 +200,9 @@ def finish(s, row, t, action="finish"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for name in ("status", "start", "clock", "finish", "preview", "render"):
+    sub.add_parser("start").add_argument("--early", action="store_true",
+                                          help="Explicitly bring tomorrow's slot forward across midnight")
+    for name in ("status", "clock", "finish", "preview", "render"):
         sub.add_parser(name)
     p = sub.add_parser("log")
     p.add_argument("approach")
@@ -210,7 +220,7 @@ def main():
         t = now()
         rows = read_data()
         entries = archive(rows)
-        result = status(rows, entries, t, args.action == "start")
+        result = status(rows, entries, t, args.action == "start", getattr(args, "early", False))
         if args.action in {"log", "finish", "preview", "render"}:
             ensure(result["phase"] in {"SOLVE", "REPORT"}, "No outstanding session")
             s = load(CURRENT)

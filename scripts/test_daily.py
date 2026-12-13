@@ -87,6 +87,23 @@ class DailyTest(unittest.TestCase):
         self.assertEqual(daily.status(self.rows, dict.fromkeys([r["id"] for r in self.rows]), tomorrow)["phase"],
                          "COMPLETE")
 
+    def test_early_start_keeps_the_clock_and_consumes_one_slot(self):
+        entries = {"001": {"date": "2026-12-12"}}
+        with self.assertRaises(SystemExit):
+            daily.status(self.rows, entries, self.t+timedelta(hours=4), True, True)
+        night = self.t + timedelta(hours=11)
+        self.assertEqual(daily.status(self.rows, entries, night, True)["phase"], "DONE_TODAY")
+        info = daily.status(self.rows, entries, night, True, True)
+        self.assertEqual(info["date"], "2026-12-13")
+        self.assertEqual(info["started"], night.isoformat())
+        self.assertEqual(info["deadline"], (night+sessions.BUDGET).isoformat())
+        self.assertEqual(daily.status(self.rows, entries, night+timedelta(hours=2), True)["deadline"],
+                         info["deadline"])
+        entries["002"] = daily.load(daily.CURRENT)
+        tomorrow = self.t + timedelta(days=1)
+        self.assertEqual(daily.status(self.rows, entries, tomorrow, True)["phase"], "DONE_TODAY")
+        self.assertEqual(daily.status(self.rows, entries, tomorrow+timedelta(days=1))["id"], "003")
+
     def test_interruption_needs_explanation_and_does_not_reset_deadline(self):
         self.draft.update(outcome="Interrupted")
         self.save()

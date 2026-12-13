@@ -43,6 +43,10 @@ python3 scripts/daily.py clock
 
 `READY` selects the next ID. `start` creates an ignored draft in `.daily/NNN/` and records a UTC deadline. During `SOLVE`, the same command returns the existing deadline. `REPORT` means the research window is closed. `DONE_TODAY` and `COMPLETE` prevent additional attempts. If a day was missed, take the next unrecorded ID at the next start.
 
+### Starting the next session early
+
+The scheduled job always uses plain `start`. If the user explicitly requests the next problem after today's report is published and the three-hour window crosses Berlin midnight, the coordinator can use `python3 scripts/daily.py start --early`. This reserves tomorrow's slot. The report shows the scheduled date and the actual start and end times. The next scheduled check skips the reserved slot once published. Recovery keeps the original deadline.
+
 ### Preserve evidence while working
 
 Use `log` for each substantive approach and at least every 15 minutes. Keep detailed calculations in the draft’s `notes.md`. Use `run` for time-consuming computational experiments. It stops the child process group at the deadline. The coordinator monitors the clock and stops all model workers separately.

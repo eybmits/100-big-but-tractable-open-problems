@@ -36,7 +36,11 @@ def validate(r, row, folder):
     outcome = r["outcome"]
     ensure(ident == r["id"] and outcome in OUTCOMES, f"Bad ID or outcome for {ident}")
     start, end = stamp(r["started"]), stamp(r["ended"])
-    ensure(r["date"] == start.astimezone(BERLIN).date().isoformat(), f"Wrong date for {ident}")
+    slot = start.astimezone(BERLIN).date()
+    if r.get("early_start"):
+        slot += timedelta(days=1)
+        ensure((start + BUDGET).astimezone(BERLIN).date() == slot, "Window must cross midnight")
+    ensure(r["date"] == slot.isoformat(), f"Wrong date for {ident}")
     ensure(start <= end <= start + BUDGET, f"Outside time budget for {ident}")
     ensure(r["model"] == MODEL, "Use GPT-6.3 Astra for the research pass")
     ensure(r["attempts"], f"No research log for {ident}")
@@ -70,11 +74,18 @@ def archive(rows):
     ensure(len(folders) <= len(rows), "Too many sessions")
     entries = {}
     last_date = ""
+    last_end = None
     for path, row in zip(folders, rows):
         r = json.loads(path.read_text(encoding="utf-8"))
         folder = path.parent
         ensure(folder.name == row["id"], "The research archive has a gap")
         validate(r, row, folder)
+        start = stamp(r["started"])
+        ensure(last_end is None or start >= last_end, "Overlapping research sessions")
+        if r.get("early_start"):
+            ensure(last_date == start.astimezone(BERLIN).date().isoformat(),
+                   "An early start needs a completed session that day")
+        last_end = stamp(r["ended"])
         ensure(last_date < r["date"], "At most one problem per Berlin calendar day")
         last_date = r["date"]
         pdf = (folder / "report.pdf").read_bytes()
@@ -99,6 +110,10 @@ def page(r, row):
         links.append("[Full argument](proof.md)")
     lines = [" · ".join(links), "", f"# {i} · {row['problem']}", "",
              f"**{result}** · {r['date']} · GPT-6.3 Astra · {duration(r)} elapsed · {origin}", ""]
+    if r.get("early_start"):
+        begin, end = (stamp(r[key]).astimezone(BERLIN) for key in ("started", "ended"))
+        lines += [f"Early start for the {r['date']} session. Actual window "
+                  f"{begin:%Y-%m-%d %H:%M:%S %Z} to {end:%Y-%m-%d %H:%M:%S %Z}.", ""]
     if result == "Interrupted":
         lines += ["**Session interrupted**", "", r["interruption"], ""]
     if result in SOLVED:
