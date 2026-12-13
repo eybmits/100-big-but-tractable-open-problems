@@ -1,0 +1,178 @@
+{
+  "question": "For every integer n ≥ 2, can we write 4/n = 1/x + 1/y + 1/z with positive integers x, y and z? Equal denominators are allowed.",
+  "finding": "We found neither a proof nor a counterexample. For every prime p up to 20 quadrillion, the scan found a solution with 4x − p at most 155. The first prime to require that much was 172,538,390,619,841. This finite check leaves the conjecture open.",
+  "methods": "A solution for a prime factor scales to one for the original integer. Elementary formulas reduce the search to primes p congruent to 1 modulo 24. We tried divisor tests and continued fractions. A counting argument gives many solutions for almost all primes, but still allows exceptions.",
+  "checks": "A separate program checked all 22 primes that survived the interval cutoffs. It tested each smaller shift and verified the triples by exact arithmetic. It did not repeat the full sieve. At p = 66,529, none of the proposed prefix substitutions shortens the continued fraction.",
+  "next_step": "We need a solution for every remaining prime. One possible route is to use a quadratic nonresidue to find a divisor in the required residue class. The smallest product alone fails at p = 908,041.",
+  "sources": [
+    {
+      "title": "Elsholtz and Tao, Counting solutions to the Erdős–Straus equation",
+      "url": "https://arxiv.org/abs/1107.1010"
+    },
+    {
+      "title": "Mihnea and Bogdan, computational verification of the conjecture",
+      "url": "https://arxiv.org/abs/2509.00128"
+    },
+    {
+      "title": "Witteveen, OEIS A400620, Erdős–Straus search records",
+      "url": "https://oeis.org/A400620"
+    },
+    {
+      "title": "Witteveen, OEIS A400619, Erdős–Straus search records",
+      "url": "https://oeis.org/A400619"
+    },
+    {
+      "title": "Bradford, arXiv:2602.11774v1, congruence families",
+      "url": "https://arxiv.org/pdf/2602.11774v1"
+    },
+    {
+      "title": "Dyachenko, Theorem 9.21 and Proposition 9.25",
+      "url": "https://arxiv.org/pdf/2511.07465v1#page=27"
+    },
+    {
+      "title": "Dahan, divisor criteria for the two solution types",
+      "url": "https://arxiv.org/abs/2608.24035"
+    },
+    {
+      "title": "Dahan, large primes and small cofactors",
+      "url": "https://arxiv.org/abs/2611.08717"
+    },
+    {
+      "title": "Trybushnyi, bounds on exceptional sets",
+      "url": "https://arxiv.org/abs/2611.14167"
+    },
+    {
+      "title": "Elsholtz and Planitzer, three-term counts and enumeration",
+      "url": "https://arxiv.org/abs/1805.02945"
+    },
+    {
+      "title": "Jiang, Conjectures 8.11 and 9.5 in the withdrawn first version",
+      "url": "https://arxiv.org/pdf/2609.09204v1#page=28"
+    },
+    {
+      "title": "Jiang, withdrawal record",
+      "url": "https://arxiv.org/abs/2609.09204"
+    },
+    {
+      "title": "Problem catalogue, ProofAtlas 462",
+      "url": "https://www.proofatlas.ai/open-problems/#problem-erdosstraus-conjecture"
+    }
+  ],
+  "review": "Independent project checks covered the [finite search](scan.md), [descent tests](descent.py), [two prime counts](moments.md) and [counting algorithms](count-review.md). The [8 versus 9 example](filtered.md) concerns a specific filtered comparison in a withdrawn preprint. The [technical notebook](notes.md) records the exact gaps and the limits of these checks. No full resolution passed review. No Lean certificate or priority claim is attached to this session.",
+  "independent_pass": false,
+  "origin": "Both",
+  "interruption": "",
+  "outcome": "Open",
+  "id": "002",
+  "date": "2026-12-13",
+  "started": "2026-12-13T10:01:16+00:00",
+  "model": "gpt-6.3-astra",
+  "attempts": [
+    {
+      "at": "2026-12-13T10:04:51+00:00",
+      "approach": "Reduction and check of the disputed proof",
+      "result": "Scaling reduces the problem to primes. The elementary formulas leave p ≡ 1 mod 12. Bradford v1 gives valid congruence families but ends before the required all-prime covering step. Mihnea and Bogdan report a finite check through 10^18."
+    },
+    {
+      "at": "2026-12-13T10:11:59+00:00",
+      "approach": "Condition on small prime factors in both divisor tests",
+      "result": "For a,c small and coprime, take f = ℓq dividing an + c. The two conditions f ≡ −n and f ≡ −1 mod 4ac give the two solution types. Conditional on the small residues, the contributions from distinct large primes ℓ are independent in the CRT model. A centered moment transfer could bound the lower tails of both counts."
+    },
+    {
+      "at": "2026-12-13T10:16:02+00:00",
+      "approach": "Lower tails for Type I and Type II solutions",
+      "result": "The draft argument uses Alford–Granville–Pomerance, Theorem 2.1, and transfers centered even moments by counting single residue classes. It predicts ≫ (log X)^3 solutions of each type outside O_A(X/(log X)^A) primes and a 3/4-exponent tail at a lower threshold. A pointwise lower bound is still missing."
+    },
+    {
+      "at": "2026-12-13T10:21:03+00:00",
+      "approach": "Exact scan for the first successful denominator",
+      "result": "For primes through 10^13 we checked the least shift c = 4x − p. Beyond the nine OEIS entries, the successive maxima are 119, 127 and 131, first attained at 1889389369729, 3153419441929 and 6367024012441. A separate divisor enumeration checked every reported hit. Higher intervals are being tested."
+    },
+    {
+      "at": "2026-12-13T10:31:26+00:00",
+      "approach": "Independent proof check and large-count extensions",
+      "result": "A separate reviewer checked the moment proof and the progression theorem. The Möbius inversion range is s ≤ 2 min(A,C), now corrected. Seven assignments per odd prime divisor extend the count to composites. Trial division also confirmed an exact minimum shift of 155 for p = 172538390619841."
+    },
+    {
+      "at": "2026-12-13T10:37:51+00:00",
+      "approach": "Uniform estimates for prescribed denominators",
+      "result": "Character orthogonality and a weighted sieve give relative counts for both types at every compatible shift up to (log X)^α, α < 4/9 − √3/(3π), outside a sparse prime set. Prescribing many factors of a single shifted denominator gives large counts on selected progressions. Neither estimate is pointwise."
+    },
+    {
+      "at": "2026-12-13T10:47:54+00:00",
+      "approach": "Two-sided rarity of large certificate costs",
+      "result": "The seven-family sieve gives many primes avoiding all low-modulus certificates. For the two divisor tests, a sharper weighting and a cost-sensitive approximation give a candidate matching exponential tail up to log B of order (log X)^{1/4}. Independent review is in progress."
+    },
+    {
+      "at": "2026-12-13T10:56:57+00:00",
+      "approach": "Comparing the two filtered searches",
+      "result": "Exact counts through filter 2047 on 1,392,974 primes between 6000 and 30 million gave no violation of Jiang's filtered inequality. A CRT construction with 49 simultaneous prime forms would violate it at 191 under Dickson's conjecture. I am testing how few forms suffice and whether the construction can be made unconditional."
+    },
+    {
+      "at": "2026-12-13T11:05:17+00:00",
+      "approach": "Sharp counterexample to the auxiliary filtered comparison",
+      "result": "At p=12652397835823190028869 and X=31 the exact unordered counts are 8 and 9. A reduction modulo 240 plus 229 exceptional primes proves that 31 is the first possible cutoff. Independent checks reproduced the counts and threshold. The comparison is from Jiang's withdrawn preprint and is distinct from Erdős–Straus."
+    },
+    {
+      "at": "2026-12-13T11:15:12+00:00",
+      "approach": "Sequential avoidance across the seven progression families",
+      "result": "Revealing prime coordinates in order controls the weight lost to all seven rows, using moments over one dyadic prime interval at a time. This gives a route to the exact one-quarter endpoint. We can impose the negative value of a possible exceptional character at its last prime."
+    },
+    {
+      "at": "2026-12-13T11:27:04+00:00",
+      "approach": "Comparing factorizations at the same parameter",
+      "result": "For all m/n a divisibility relation between two differences gives an upper bound of n^epsilon times sqrt(n/m) on the number of triples. A lattice search and factorization handle generic and exceptional lines separately in the same expected time. The algebra and construction passed an independent check. This gives no positivity guarantee."
+    },
+    {
+      "at": "2026-12-13T11:37:18+00:00",
+      "approach": "Count common factors on parallel lines",
+      "result": "The four-term consequence of the square-root argument and a second bound from abc1203’s three-parameter method passed review. For a stronger three-term bound, group factor pairs on lattice lines. On each line their common divisor divides one determinant unless their ratio is fixed. This suggests a gain in the remaining large boxes."
+    },
+    {
+      "at": "2026-12-13T11:45:33+00:00",
+      "approach": "Test a general-numerator comparison by exact enumeration",
+      "result": "The strict inequality in Conjecture 8.11 of Jiang’s withdrawn v1 fails even with a fixed numerator. At m=66 the prime 51,941 gives ordered counts 9 and 9. At 784,541 they are 11 and 13. A second enumeration checked all smallest denominators and cleared every triple. The numerator-four question is separate."
+    },
+    {
+      "at": "2026-12-13T11:54:41+00:00",
+      "approach": "Separate forced solutions from exceptional ones",
+      "result": "For M=180m+7 and p=mM−1 both prime in the specified progression, the ordered counts are 9 and 13 outside O(X^{2/3+ε}) numerators m≤X. The proof reduces excess triples to two divisor tests and a Pell equation. Infinitely many such pairs of primes would follow from Bateman–Horn. Independent review passed the finite and conditional results."
+    },
+    {
+      "at": "2026-12-13T12:06:13+00:00",
+      "approach": "Test the smallest product a b with a nonresidue dividing a p + b",
+      "result": "A least quadratic nonresidue always supplies such a pair with product smaller than itself. Products through four force a short continued-fraction solution. At p=908,041 the first product is five and neither orientation gives the needed residue, so the implication fails. A sieve can quantify how rare it is to miss all small products."
+    },
+    {
+      "at": "2026-12-13T12:16:41+00:00",
+      "approach": "Eliminate successive powers in local integer relations",
+      "result": "The eight-column determinant yields the five-term upper exponent 22/17. Using two quadratic relations and eliminating their leading terms targets 31/24. Neither count forces a positive answer for every prime."
+    },
+    {
+      "at": "2026-12-13T12:23:46+00:00",
+      "approach": "Force large filtered Type II counts on progressions",
+      "result": "Products of 101 primes near a common scale give many Type II layers. Splitting Type I into three factor ranges exposes one exceptional ratio. Restricting the cutoff removes the highest layer at that ratio. This offers an unconditional unbounded filtered discrepancy but leaves large Type I shifts uncontrolled."
+    },
+    {
+      "at": "2026-12-13T12:34:30+00:00",
+      "approach": "Try descent from the smallest nonresidue",
+      "result": "At a least nonresidue q, the two complementary factors of p + r with r = −p mod q have negative character. A short continued fraction works when r divides q + 1. The sign alone does not force that divisibility, even allowing the complementary factor. I looked for transformations that strictly decrease the remainder without losing the sign."
+    },
+    {
+      "at": "2026-12-13T12:43:41+00:00",
+      "approach": "Search for a path from four equal fractions to three terms",
+      "result": "Replace any two terms by every binary split of their sum and merge a pair whose sum is a unit fraction. At p = 1321 all 20 reachable unordered quadruples fail to merge. The same occurs for eleven more primes. A general proof would have to allow larger changes. Quadratic factorizations and descent via p squared also leave an extra divisibility condition."
+    },
+    {
+      "at": "2026-12-13T12:54:03+00:00",
+      "approach": "Check the proposed affine lattice proof and try larger boxes",
+      "result": "Dyachenko 9.21 requires (4b−1)(4c−1) = 4pδ + 1 and both b and c bounded by a fixed power of log p. The size inequality fails for large p. A wider box can hit the lattice but does not force the product equation or δ dividing bc. The exhaustive prime scan finished at 2 × 10^16. All 22 surviving primes above the local cutoffs passed the independent divisor check."
+    },
+    {
+      "at": "2026-12-13T13:00:37+00:00",
+      "approach": "Test descent on the continued fraction and the Farey determinant",
+      "result": "For p = 66529 all three proper nonempty prefix continuants at the least nonresidue fail to shorten the expansion. For p = 2368330969 an opposite-sign search through eight times the least nonresidue has minimum determinant 3. A determinant-one pair exists farther away. No uniform descent was established."
+    }
+  ],
+  "ended": "2026-12-13T13:01:16+00:00"
+}
