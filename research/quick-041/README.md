@@ -4,6 +4,8 @@
 
 **Open · 14 December 2026.** This is an extra attempt outside the numbered daily sessions. We seek a simple cycle of length 4, 8, 16, 32, … in every nonempty finite simple graph of minimum degree at least three. Neither the general proof nor a counterexample was obtained. No novelty or Lean verification is claimed.
 
+**Follow-up · 15 December 2026.** Earlier sources cover both results below, including the same turn pattern in the cubic proof. See the [literature and attribution review](literature.md) and [two independent counts on the 370-vertex construction](routes.md).
+
 The two arguments below have different limitations. The first gives the right length for a *collection* of cycles. The second gives a *single* cycle under an extra hypothesis. A [construction search](#construction-search) provides a separate check.
 
 ## 1. A parity argument that works for every input

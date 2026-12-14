@@ -2,6 +2,8 @@
 
 # Allowing higher degrees in the pentagon proof
 
+The [prior work review](literature.md#what-we-rediscovered) links an earlier proof covering this statement.
+
 **Proposition.** Every nonempty finite simple graph of minimum degree at least three with a spanning family of disjoint 5-cycles has a simple cycle whose length is a power of two.
 
 The [cubic proof](README.md#2-a-short-proof-for-cubic-graphs-with-a-pentagon-factor) uses the fact that each vertex of a pentagon has only one edge leaving it. With higher degrees, two edges can hit the same vertex. Here a modified choice of turns and a finite local check handle these collisions.

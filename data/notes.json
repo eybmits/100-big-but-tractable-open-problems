@@ -7,7 +7,7 @@
   "024": "Use induced copies of the forbidden graph $H$. The exponent may depend on $H$ and must be independent of the number of vertices.",
   "025": "Here the forbidden tree is an induced subgraph. The bounding function may depend on the fixed tree.",
   "038": "For recent orders and constructions, see [Recent progress in the construction of Hadamard matrices](https://arxiv.org/abs/2610.27175).",
-  "041": "**Extra attempt · 14 December 2026 · Open.** [Proof notes and checks](../research/quick-041/README.md) · [One-page PDF](../research/quick-041/report.pdf). The general parity argument controls a sum of cycle lengths. The conjecture requires one simple cycle.",
+  "041": "**Open · 15 December 2026.** The [literature review](../research/quick-041/literature.md) identifies earlier versions of both results in the [14 December attempt](../research/quick-041/README.md) and its [PDF](../research/quick-041/report.pdf). The [370-vertex test](../research/quick-041/routes.md) shows why lengthening a cycle can work when shortening fails.",
   "045": "Take $n\\ge2$ and count distinct grid points. The one-point grid cannot hold two distinct points.",
   "046": "The source discusses non-prime-power orders in general. This entry isolates order 12.",
   "053": "The source surveys several dimensions. Only the exact answer for dimension five would close this entry.",
