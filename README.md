@@ -8,7 +8,7 @@ Our goal is to solve these 100 problems. Each day, GPT-6.3 Astra tackles one que
 | :---: | :---: | :---: | :---: | :---: |
 | **98** | **2** | **0 / 100** | **3** | **0 / 100** |
 
-**[Daily research reports](research/README.md)** · 3 of 100 sessions recorded · [Latest PDF](research/003/report.pdf) · [Session protocol](research/PROTOCOL.md)
+**[Daily research reports](research/README.md)** · 4 of 100 sessions recorded · [Latest PDF](research/004/report.pdf) · [Session protocol](research/PROTOCOL.md)
 
 [How we coordinate AI research](RESEARCH.md) · [Replay the Lean proofs](lean/README.md) · [Tracker CSV](data/tracker.csv) · [Build history](https://github.com/eybmits/100-big-but-tractable-open-problems/actions/workflows/check.yml)
 
