@@ -1,0 +1,12 @@
+q 20 M 90 k 19 cap 320000000 rows 1158 nodes 22903043 exhausted
+q 20 M 105 k 19 cap 670000000 rows 1589 nodes 194186508 exhausted
+q 21 M 117 k 20 cap 1850000000 rows 2006 nodes 1349637637 exhausted
+q 23 M 92 k 22 cap 320000000 rows 1203 nodes 39344390 exhausted
+q 23 M 107 k 22 cap 680000000 rows 1634 nodes 297240415 exhausted
+q 25 M 116 k 24 cap 1880000000 rows 1921 nodes 1080068402 exhausted
+q 29 M 93 k 28 cap 320000000 rows 1163 nodes 5922991 exhausted
+q 29 M 110 k 28 cap 550000000 rows 1627 nodes 137555325 exhausted
+q 31 M 121 k 30 cap 1750000000 rows 2041 nodes 1507726005 exhausted
+q 37 M 100 k 36 cap 320000000 rows 1187 nodes 1215342 exhausted
+q 37 M 124 k 36 cap 560000000 rows 2051 nodes 164319509 exhausted
+q 41 M 139 k 40 cap 1450000000 rows 2593 nodes 1450000000 limit
