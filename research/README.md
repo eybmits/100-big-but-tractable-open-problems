@@ -2,7 +2,7 @@
 
 # Daily research reports
 
-One problem per day, in order from 001 to 100. GPT-6.3 Astra has up to three hours to find and independently check a solution. Each report links the evidence and the specific question left for the next investigation.
+One scheduled problem per day, in order from 001 to 100. GPT-6.3 Astra has up to three hours to find and independently check a solution. Each report links the evidence and the specific question left for the next investigation.
 
 **3 of 100 sessions recorded** · **0 full resolutions recorded during this pass**
 

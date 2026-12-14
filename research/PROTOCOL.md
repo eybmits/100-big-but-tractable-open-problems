@@ -47,6 +47,8 @@ python3 scripts/daily.py clock
 
 The scheduled job always uses plain `start`. If the user explicitly requests the next problem after today's report is published and the three-hour window crosses Berlin midnight, the coordinator can use `python3 scripts/daily.py start --early`. This reserves tomorrow's slot. The report shows the scheduled date and the actual start and end times. The next scheduled check skips the reserved slot once published. Recovery keeps the original deadline.
 
+If a session assigned to today began yesterday, an explicit request to start today can use `python3 scripts/daily.py start --after-early` once the previous report is published. This records the actual date, flags the extra session, and leaves tomorrow's slot available. Plain `start` never selects this option.
+
 ### Preserve evidence while working
 
 Use `log` for each substantive approach and at least every 15 minutes. Keep detailed calculations in the draft’s `notes.md`. Use `run` for time-consuming computational experiments. It stops the child process group at the deadline. The coordinator monitors the clock and stops all model workers separately.

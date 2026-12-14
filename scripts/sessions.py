@@ -86,7 +86,13 @@ def archive(rows):
             ensure(last_date == start.astimezone(BERLIN).date().isoformat(),
                    "An early start needs a completed session that day")
         last_end = stamp(r["ended"])
-        ensure(last_date < r["date"], "At most one problem per Berlin calendar day")
+        if r.get("after_early"):
+            previous = next(reversed(entries.values()), {})
+            ensure(r["after_early"] is True and not r.get("early_start")
+                   and previous.get("early_start") is True and last_date == r["date"],
+                   "An extra start requires a session brought forward from the same slot")
+        else:
+            ensure(last_date < r["date"], "At most one scheduled problem per Berlin calendar day")
         last_date = r["date"]
         pdf = (folder / "report.pdf").read_bytes()
         ensure(pdf.startswith(b"%PDF-") and b"%%EOF" in pdf[-1024:], "Invalid PDF")
@@ -114,6 +120,9 @@ def page(r, row):
         begin, end = (stamp(r[key]).astimezone(BERLIN) for key in ("started", "ended"))
         lines += [f"Early start for the {r['date']} session. Actual window "
                   f"{begin:%Y-%m-%d %H:%M:%S %Z} to {end:%Y-%m-%d %H:%M:%S %Z}.", ""]
+    if r.get("after_early"):
+        lines += ["Requested start after the previous session began the evening before. "
+                  "The daily schedule continues tomorrow.", ""]
     if result == "Interrupted":
         lines += ["**Session interrupted**", "", r["interruption"], ""]
     if result in SOLVED:
@@ -136,7 +145,7 @@ def directory(rows, entries):
     solved = [k for k, r in entries.items() if r["outcome"] in SOLVED]
     lines = ["[All 100 problems](../README.md) · [Session protocol](PROTOCOL.md) · "
              "[Research methods](../RESEARCH.md)", "", "# Daily research reports", "",
-             "One problem per day, in order from 001 to 100. GPT-6.3 Astra has up to three hours "
+             "One scheduled problem per day, in order from 001 to 100. GPT-6.3 Astra has up to three hours "
              "to find and independently check a solution. Each report links the evidence and the "
              "specific question left for the next investigation.", "",
              f"**{total} of {len(rows)} sessions recorded** · **{len(solved)} full resolutions recorded during this pass**", ""]

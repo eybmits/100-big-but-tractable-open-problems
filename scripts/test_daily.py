@@ -104,6 +104,47 @@ class DailyTest(unittest.TestCase):
         self.assertEqual(daily.status(self.rows, entries, tomorrow, True)["phase"], "DONE_TODAY")
         self.assertEqual(daily.status(self.rows, entries, tomorrow+timedelta(days=1))["id"], "003")
 
+    def test_requested_start_after_early_report(self):
+        def publish(ident, start, **flags):
+            folder = self.root / "research" / ident
+            folder.mkdir(parents=True)
+            record = dict(self.draft, id=ident, date="2026-12-12", started=start.isoformat(),
+                          ended=(start+sessions.BUDGET).isoformat(), model=sessions.MODEL,
+                          attempts=[dict(at=start.isoformat(), approach="Test", result="Test")], **flags)
+            (folder / "notes.md").write_text("Notes")
+            (folder / "report.pdf").write_bytes(b"%PDF-1.4\n%%EOF\n")
+            daily.write_json(folder / "session.json", record)
+            return record
+
+        entries = {"001": publish("001", self.t)}
+        with self.assertRaises(SystemExit):
+            daily.status(self.rows, entries, self.t+timedelta(hours=5), True, after_early=True)
+        night = self.t + timedelta(hours=11)
+        second = publish("002", night, early_start=True)
+        second["date"] = "2026-12-13"
+        daily.write_json(self.root / "research/002/session.json", second)
+        entries = sessions.archive(self.rows)
+        with self.assertRaises(SystemExit):
+            daily.status(self.rows, entries, night+timedelta(hours=2), True, after_early=True)
+        morning = self.t+timedelta(days=1)
+        self.assertEqual(daily.status(self.rows, entries, morning, True)["phase"], "DONE_TODAY")
+        info = daily.status(self.rows, entries, morning, True, after_early=True)
+        self.assertEqual(info["id"], "003")
+        self.assertEqual(info["date"], "2026-12-13")
+        self.assertEqual(daily.status(self.rows, entries, morning, True)["deadline"], info["deadline"])
+        third = publish("003", morning, after_early=True)
+        third["date"] = info["date"]
+        path = self.root / "research/003/session.json"
+        daily.write_json(path, third)
+        entries = sessions.archive(self.rows)
+        with self.assertRaises(SystemExit):
+            daily.status(self.rows, entries, morning+timedelta(hours=4), True, after_early=True)
+        self.assertEqual(daily.status(self.rows, entries, morning+timedelta(days=1))["id"], "004")
+        del third["after_early"]
+        daily.write_json(path, third)
+        with self.assertRaises(SystemExit):
+            sessions.archive(self.rows)
+
     def test_interruption_needs_explanation_and_does_not_reset_deadline(self):
         self.draft.update(outcome="Interrupted")
         self.save()

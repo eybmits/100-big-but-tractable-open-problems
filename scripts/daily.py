@@ -49,7 +49,7 @@ def describe(s, t):
                 checkpoints=len(s["attempts"]), folder=f".daily/{s['id']}")
 
 
-def status(rows, entries, t, begin=False, early=False):
+def status(rows, entries, t, begin=False, early=False, after_early=False):
     today = t.astimezone(BERLIN).date().isoformat()
     if CURRENT.is_file():
         s = load(CURRENT)
@@ -65,6 +65,11 @@ def status(rows, entries, t, begin=False, early=False):
         slot = (t + BUDGET).astimezone(BERLIN).date().isoformat()
         ensure(begin and last == today and slot > today,
                "An early start requires today's report and a window crossing Berlin midnight.")
+    elif after_early:
+        previous = next(reversed(entries.values()), {})
+        ensure(begin and last == today and previous.get("early_start") is True
+               and stamp(previous["ended"]) <= t,
+               "Requires a published session for today that started yesterday and has ended.")
     elif last >= today:
         return {"phase": "DONE_TODAY"}
     row = rows[len(entries)]
@@ -81,6 +86,8 @@ def status(rows, entries, t, begin=False, early=False):
     s = dict(id=i, date=slot, started=t.isoformat(), model=MODEL, attempts=[])
     if early:
         s["early_start"] = True
+    if after_early:
+        s["after_early"] = True
     if not (folder / "summary.json").exists():
         write_json(folder / "summary.json", dict(
             outcome="Open", origin="Project", question="", finding="", methods="", checks="",
@@ -200,8 +207,10 @@ def finish(s, row, t, action="finish"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("start").add_argument("--early", action="store_true",
-                                          help="Explicitly bring tomorrow's slot forward across midnight")
+    mode = sub.add_parser("start").add_mutually_exclusive_group()
+    mode.add_argument("--early", action="store_true", help="Bring tomorrow's slot forward across midnight")
+    mode.add_argument("--after-early", action="store_true",
+                      help="Start today by request after yesterday's early start was published")
     for name in ("status", "clock", "finish", "preview", "render"):
         sub.add_parser(name)
     p = sub.add_parser("log")
@@ -220,7 +229,8 @@ def main():
         t = now()
         rows = read_data()
         entries = archive(rows)
-        result = status(rows, entries, t, args.action == "start", getattr(args, "early", False))
+        result = status(rows, entries, t, args.action == "start", getattr(args, "early", False),
+                        getattr(args, "after_early", False))
         if args.action in {"log", "finish", "preview", "render"}:
             ensure(result["phase"] in {"SOLVE", "REPORT"}, "No outstanding session")
             s = load(CURRENT)
