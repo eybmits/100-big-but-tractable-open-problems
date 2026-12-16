@@ -6,9 +6,9 @@ Our goal is to solve these 100 problems. Each day, GPT-6.3 Astra tackles one que
 
 | 🟠 Open | 🟡 Review pending | ✅ Solved | 🔹 Lean · partial | ✅ Lean · full |
 | :---: | :---: | :---: | :---: | :---: |
-| **98** | **2** | **0 / 100** | **3** | **0 / 100** |
+| **97** | **2** | **1 / 100** | **3** | **0 / 100** |
 
-**[Daily research reports](research/README.md)** · 4 of 100 sessions recorded · [Latest PDF](research/004/report.pdf) · [Session protocol](research/PROTOCOL.md)
+**[Daily research reports](research/README.md)** · 5 of 100 sessions recorded · [Latest PDF](research/005/report.pdf) · [Session protocol](research/PROTOCOL.md)
 
 [How we coordinate AI research](RESEARCH.md) · [Replay the Lean proofs](lean/README.md) · [Tracker CSV](data/tracker.csv) · [Build history](https://github.com/eybmits/100-big-but-tractable-open-problems/actions/workflows/check.yml)
 
@@ -44,7 +44,7 @@ Select a problem for its question, motivation, research history, sources and nex
 | 002 | [Erdős–Straus conjecture](problems/002.md) | 🟠 Open (disputed claim) | [🔹 Partial](proofs/002.md) | [🔹 Partial](lean/OpenProblems/ErdosStraus.lean) |
 | 003 | [Lonely runner conjecture](problems/003.md) | 🟠 Open | — | — |
 | 004 | [Littlewood conjecture](problems/004.md) | 🟠 Open | — | — |
-| 005 | [Erdős–Szemerédi sum–product conjecture](problems/005.md) | 🟠 Open | — | — |
+| 005 | [Erdős–Szemerédi sum–product conjecture](problems/005.md) | ✅ Proved (external result) | [✅ Full](proofs/005.md) | — |
 | 006 | [Sarnak's Möbius-disjointness conjecture](problems/006.md) | 🟠 Open | — | — |
 | 007 | [Gauss circle problem](problems/007.md) | 🟠 Open | — | — |
 | 008 | [Hilbert's 12th problem](problems/008.md) | 🟠 Open (general fields) | — | — |

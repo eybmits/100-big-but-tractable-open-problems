@@ -1,7 +1,7 @@
 {
   "001": "Use nonzero polynomials. An equivalent way to state the gap is to ask whether Mahler measures strictly above one stay a fixed distance from one.",
   "003": "Count the runners carefully. With $k+1$ runners starting together, the target distance is $1/(k+1)$. Fixing one as the reference leaves $k$ relative speeds. The snapshot uses $k$ for the total while retaining the other convention’s denominator. See [Sungkawichai and Trakulthongchai](https://arxiv.org/abs/2604.23906).",
-  "005": "The intended statement is asymptotic. For each fixed $\\varepsilon>0$, take sufficiently large finite integer sets. Equivalently, allow a positive multiplicative constant depending on $\\varepsilon$. See [Erdős and Szemerédi](https://www.renyi.hu/~p_erdos/1983-18.pdf).",
+  "005": "The intended statement is asymptotic. For each fixed $\\varepsilon>0$, take sufficiently large finite integer sets. Equivalently, allow a positive multiplicative constant depending on $\\varepsilon$. See [Erdős and Szemerédi](https://users.renyi.hu/~p_erdos/1983-18.pdf).",
   "019": "Pair correlation counts all pairs in the relevant scaling window. The sine-kernel expression in the snapshot is a two-point density, distinct from the law of consecutive gaps. Treat the snapshot’s remark on the Riemann hypothesis as conditional.",
   "021": "Two useful benchmarks are [a study of the lower-bound construction](https://arxiv.org/abs/2212.12630) and [Angeltveit and McKay’s upper bound](https://arxiv.org/abs/2409.15709).",
   "024": "Use induced copies of the forbidden graph $H$. The exponent may depend on $H$ and must be independent of the number of vertices.",
