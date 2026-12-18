@@ -6,9 +6,9 @@ Our goal is to solve these 100 problems. Each day, GPT-6.3 Astra tackles one que
 
 | 🟠 Open | 🟡 Review pending | ✅ Solved | 🔹 Lean · partial | ✅ Lean · full |
 | :---: | :---: | :---: | :---: | :---: |
-| **97** | **2** | **1 / 100** | **3** | **0 / 100** |
+| **96** | **3** | **1 / 100** | **3** | **0 / 100** |
 
-**[Daily research reports](research/README.md)** · 5 of 100 sessions recorded · [Latest PDF](research/005/report.pdf) · [Session protocol](research/PROTOCOL.md)
+**[Daily research reports](research/README.md)** · 6 of 100 sessions recorded · [Latest PDF](research/006/report.pdf) · [Session protocol](research/PROTOCOL.md)
 
 [How we coordinate AI research](RESEARCH.md) · [Replay the Lean proofs](lean/README.md) · [Tracker CSV](data/tracker.csv) · [Build history](https://github.com/eybmits/100-big-but-tractable-open-problems/actions/workflows/check.yml)
 
@@ -26,7 +26,7 @@ These are formalizations of known results. Each link gives the argument and expl
 
 Select a problem for its question, motivation, research history, sources and next step. The [original list](data/2026-12-11.csv) classified all 100 as open on **11 December 2026**. Claims awaiting review remain unresolved in this tracker. We credit confirmed solutions from any author. We have not independently reviewed every literature claim.
 
-**To review** · [066 · Hopf conjecture for S² × S²](problems/066.md) · [096 · Black-hole uniqueness without analyticity](problems/096.md)
+**To review** · [006 · Sarnak's Möbius-disjointness conjecture](problems/006.md) · [066 · Hopf conjecture for S² × S²](problems/066.md) · [096 · Black-hole uniqueness without analyticity](problems/096.md)
 
 🟠 Open · 🟡 Review pending · ✅ Solved or fully checked · 🔹 Partial result · — No linked proof yet. [Status definitions](RESEARCH.md#reading-the-status)
 
@@ -45,7 +45,7 @@ Select a problem for its question, motivation, research history, sources and nex
 | 003 | [Lonely runner conjecture](problems/003.md) | 🟠 Open | — | — |
 | 004 | [Littlewood conjecture](problems/004.md) | 🟠 Open | — | — |
 | 005 | [Erdős–Szemerédi sum–product conjecture](problems/005.md) | ✅ Proved (external result) | [✅ Full](proofs/005.md) | — |
-| 006 | [Sarnak's Möbius-disjointness conjecture](problems/006.md) | 🟠 Open | — | — |
+| 006 | [Sarnak's Möbius-disjointness conjecture](problems/006.md) | 🟡 Review pending (candidate argument) | — | — |
 | 007 | [Gauss circle problem](problems/007.md) | 🟠 Open | — | — |
 | 008 | [Hilbert's 12th problem](problems/008.md) | 🟠 Open (general fields) | — | — |
 | 009 | [Leopoldt's conjecture](problems/009.md) | 🟠 Open | — | — |
