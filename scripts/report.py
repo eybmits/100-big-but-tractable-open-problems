@@ -2,7 +2,6 @@
 
 from html import escape
 from pathlib import Path
-import math
 import os
 
 from pypdf import PdfReader
@@ -20,12 +19,13 @@ from sessions import FIELDS, SOLVED, duration, ensure, section_titles
 REPO = "https://github.com/eybmits/100-big-but-tractable-open-problems"
 W, H = A4
 MARGIN = 46
-PLUM = "#32213D"
-BERRY = "#774365"
+BANNER = Path(__file__).resolve().parents[1] / "assets" / "in-search-of-proof.png"
+FOREST = "#112E29"
+TEAL = "#285D58"
 INK = "#272635"
 MUTED = "#656071"
 GOLD = "#FFD283"
-PAPER = "#F5F0F6"
+PAPER = "#EFF6F3"
 GREEN = "#17624C"
 
 
@@ -54,37 +54,40 @@ def text(value, font="Body", size=11.2, ink=INK, leading=None, links=False):
 def make_pdf(r, row, path):
     fonts()
     i, outcome = r["id"], r["outcome"]
-    color = GREEN if outcome in SOLVED else BERRY
+    color = GREEN if outcome in SOLVED else TEAL
     title = row["problem"]
     link = f"{REPO}/tree/main/research/{i}"
     doc = SimpleDocTemplate(str(path), pagesize=A4, topMargin=91, bottomMargin=60,
                             leftMargin=MARGIN, rightMargin=MARGIN,
-                            author="100 Big but Tractable Open Problems",
+                            author="In Search of Proof",
                             title=f"Problem {i} | {title}", pageCompression=1)
 
     def layout(c, _):
         c.saveState()
-        c.setFillColor(colors.HexColor(PLUM))
-        c.rect(0, H-71, W, 71, stroke=0, fill=1)
+        c.saveState()
+        header = c.beginPath()
+        header.rect(0, H-71, W, 71)
+        c.clipPath(header, stroke=0)
+        c.linearGradient(0, H, W-94, H,
+                         [colors.HexColor(FOREST), colors.HexColor("#001D11")])
+        c.restoreState()
         c.setFillColor(colors.HexColor(GOLD))
         c.setFont("Strong", 9.5)
-        c.drawString(MARGIN, H-28, "100 BIG BUT TRACTABLE OPEN PROBLEMS")
+        c.drawString(MARGIN, H-28, "IN SEARCH OF PROOF")
         c.setFillColor(colors.white)
         c.setFont("Title", 14)
         c.drawString(MARGIN, H-51, f"Research report   /   {i}    ·    {row['field']}")
-        c.setStrokeColor(colors.HexColor(GOLD))
-        c.setLineWidth(1.7)
-        knot = c.beginPath()
-        for k in range(241):
-            a = math.tau*k/240
-            x = W-76 + 8*(math.sin(a)+2*math.sin(2*a))
-            y = H-39 + 8*(2*math.cos(2*a)-math.cos(a))
-            (knot.moveTo if k == 0 else knot.lineTo)(x, y)
-        c.drawPath(knot)
-        c.setStrokeColor(colors.HexColor("#DED6E0"))
+        # Show the maze at the right of the 1440 × 320 banner without repeating the title.
+        c.saveState()
+        clip = c.beginPath()
+        clip.rect(W-94, H-71, 94, 71)
+        c.clipPath(clip, stroke=0)
+        c.drawImage(str(BANNER), W-71*4.5, H-71, width=71*4.5, height=71)
+        c.restoreState()
+        c.setStrokeColor(colors.HexColor("#D7E4DE"))
         c.setLineWidth(0.7)
         c.line(MARGIN, 48, W-MARGIN, 48)
-        c.setFillColor(colors.HexColor(BERRY))
+        c.setFillColor(colors.HexColor(TEAL))
         c.setFont("Strong", 9)
         c.drawString(MARGIN, 30, "Full research log and evidence on GitHub")
         c.linkURL(link, (MARGIN, 24, MARGIN+202, 44), relative=0, thickness=0)
@@ -93,7 +96,7 @@ def make_pdf(r, row, path):
         c.drawRightString(W-MARGIN, 30, f"Problem {i}    /    {r['date']}    /    {c.getPageNumber()}")
         c.restoreState()
 
-    story = [text(title, "Title", 25, PLUM, 31), Spacer(1, 10),
+    story = [text(title, "Title", 25, FOREST, 31), Spacer(1, 10),
              text(f"{outcome.upper()}     /     {r['date']}     /     {duration(r)} elapsed     /     GPT-6.3 Astra",
                   "Strong", 9.8, color), Spacer(1, 20)]
     for n, (heading, field) in enumerate(zip(section_titles(r), FIELDS)):
@@ -114,10 +117,10 @@ def make_pdf(r, row, path):
         else:
             story.append(KeepTogether(section))
         story.append(Spacer(1, 15))
-    refs = [text("SELECTED SOURCES", "Strong", 9.4, BERRY), Spacer(1, 5)]
+    refs = [text("SELECTED SOURCES", "Strong", 9.4, TEAL), Spacer(1, 5)]
     for n, item in enumerate(r["sources"][:3], 1):
         name, url = escape(item["title"]), escape(item["url"], quote=True)
-        refs.append(text(f'{n}.   <link href="{url}" color="{BERRY}">{name}</link>',
+        refs.append(text(f'{n}.   <link href="{url}" color="{TEAL}">{name}</link>',
                          "Body", 9.7, MUTED, 13.5, links=True))
     story.append(KeepTogether(refs))
     doc.build(story, onFirstPage=layout, onLaterPages=layout)
