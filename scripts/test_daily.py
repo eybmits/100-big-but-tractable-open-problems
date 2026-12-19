@@ -38,6 +38,22 @@ class DailyTest(unittest.TestCase):
     def save(self):
         daily.write_json(self.folder / "summary.json", self.draft)
 
+    def test_failure_before_first_checkpoint(self):
+        self.s["attempts"] = []
+        end = self.t + sessions.BUDGET
+        with self.assertRaisesRegex(SystemExit, "No research log"):
+            daily.finish(self.s, self.rows[0], end)
+        self.draft.update(outcome="Interrupted")
+        self.save()
+        with self.assertRaisesRegex(SystemExit, "Explain the interruption"):
+            daily.finish(self.s, self.rows[0], end)
+        self.draft.update(interruption="Workers unavailable at startup")
+        self.save()
+        daily.finish(self.s, self.rows[0], end)
+        _, record = daily.session(self.s, end)
+        self.assertEqual(record["attempts"], [])
+        self.assertIn("before the first research checkpoint", sessions.page(record, self.rows[0]))
+
     def test_deadline_and_restart(self):
         later = self.t + timedelta(hours=2)
         resumed = daily.status(self.rows, {}, later, True)

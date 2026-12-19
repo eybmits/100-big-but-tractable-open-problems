@@ -43,7 +43,7 @@ def validate(r, row, folder):
     ensure(r["date"] == slot.isoformat(), f"Wrong date for {ident}")
     ensure(start <= end <= start + BUDGET, f"Outside time budget for {ident}")
     ensure(r["model"] == MODEL, "Use GPT-6.3 Astra for the research pass")
-    ensure(r["attempts"], f"No research log for {ident}")
+    ensure(r["attempts"] or outcome == "Interrupted", f"No research log for {ident}")
     last = start
     for attempt in r["attempts"]:
         at = stamp(attempt["at"])
@@ -132,6 +132,8 @@ def page(r, row):
     if r.get("review"):
         lines += ["## Review record", "", r["review"], ""]
     lines += ["## Research log", ""]
+    if not r["attempts"]:
+        lines += ["The session stopped before the first research checkpoint.", ""]
     for n, a in enumerate(r["attempts"], 1):
         clock = stamp(a["at"]).astimezone(BERLIN).strftime("%H:%M:%S %Z")
         lines += [f"### {n:02d} · {clock}", "", a["approach"], "", a["result"], ""]
