@@ -115,9 +115,9 @@ def homepage(rows, entries):
         last = list(entries)[-1]
         latest = f" · [Latest PDF](research/{last}/report.pdf)"
     tops = [NOTICE, """
-# <img src="assets/in-search-of-proof.png" alt="In Search of Proof" width="100%">
+# <img src="assets/ai-for-open-problems.png" alt="AI for Open Problems" width="100%">
 
-**In Search of Proof** is our effort to solve 100 open problems in mathematics, computer science and physics. We choose a question when we have a specific idea to pursue or a result to check. We use GPT-6.3 Astra to develop proofs, look for counterexamples and challenge arguments. For each solution, we want a written proof that a reader can follow and a Lean formalization that anyone can rerun.
+**AI for Open Problems** is our effort to solve 100 open problems in mathematics, computer science and physics. We choose a question when we have a specific idea to pursue or a result to check. We use GPT-6.3 Astra to develop proofs, look for counterexamples and challenge arguments. For each solution, we want a written proof that a reader can follow and a Lean formalization that anyone can rerun.
 """, f"""| 🟠 Open | 🟡 Review pending | ✅ Solved | 🔹 Lean · partial | ✅ Lean · full |
 | :---: | :---: | :---: | :---: | :---: |
 | **{opened}** | **{len(reviews)}** | **{closed} / {len(rows)}** | **{partial}** | **{complete} / {len(rows)}** |
@@ -157,8 +157,8 @@ Select a problem for its question, motivation, research history, sources and nex
                 tops.append(f"| {ident} | [{r['problem']}](problems/{ident}.md) | {cells(r)} |")
         tops.extend(["", "[↑ All fields](#all-100-problems)", ""])
     tops.extend(["---", "", "[Markus Baumann](https://github.com/eybmits) · "
-                 "[Proofs in Passing](https://github.com/eybmits/proofs-in-passing) · "
-                 "[Research Marginalia](https://github.com/eybmits/research-marginalia)"])
+                 "[Theorems and Proofs](https://github.com/eybmits/proofs-in-passing) · "
+                 "[Exploratory Research](https://github.com/eybmits/research-marginalia)"])
     return "\n".join(tops).strip() + "\n"
 
 

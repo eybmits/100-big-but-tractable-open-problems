@@ -19,7 +19,7 @@ from sessions import FIELDS, SOLVED, duration, ensure, section_titles
 REPO = "https://github.com/eybmits/100-big-but-tractable-open-problems"
 W, H = A4
 MARGIN = 46
-BANNER = Path(__file__).resolve().parents[1] / "assets" / "in-search-of-proof.png"
+BANNER = Path(__file__).resolve().parents[1] / "assets" / "ai-for-open-problems.png"
 FOREST = "#112E29"
 TEAL = "#285D58"
 INK = "#272635"
@@ -59,7 +59,7 @@ def make_pdf(r, row, path):
     link = f"{REPO}/tree/main/research/{i}"
     doc = SimpleDocTemplate(str(path), pagesize=A4, topMargin=91, bottomMargin=60,
                             leftMargin=MARGIN, rightMargin=MARGIN,
-                            author="In Search of Proof",
+                            author="AI for Open Problems",
                             title=f"Problem {i} | {title}", pageCompression=1)
 
     def layout(c, _):
@@ -73,7 +73,7 @@ def make_pdf(r, row, path):
         c.restoreState()
         c.setFillColor(colors.HexColor(GOLD))
         c.setFont("Strong", 9.5)
-        c.drawString(MARGIN, H-28, "IN SEARCH OF PROOF")
+        c.drawString(MARGIN, H-28, "AI FOR OPEN PROBLEMS")
         c.setFillColor(colors.white)
         c.setFont("Title", 14)
         c.drawString(MARGIN, H-51, f"Research report   /   {i}    ·    {row['field']}")
