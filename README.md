@@ -2,13 +2,13 @@
 
 # <img src="assets/100-open-problems.png" alt="100 Big but Tractable Open Problems" width="100%">
 
-Our goal is to solve these 100 problems. Each day, GPT-6.3 Astra tackles one question for up to three hours. Separate agents develop proofs, look for counterexamples and challenge proposed solutions. For each result, we want a written proof that a reader can follow and a Lean formalization that anyone can rerun.
+Our goal is to solve these 100 problems. We choose each question by hand and start a session when we have a specific idea to pursue or a result to check. We use GPT-6.3 Astra to develop proofs, look for counterexamples and challenge arguments. For each solution, we want a written proof that a reader can follow and a Lean formalization that anyone can rerun.
 
 | 🟠 Open | 🟡 Review pending | ✅ Solved | 🔹 Lean · partial | ✅ Lean · full |
 | :---: | :---: | :---: | :---: | :---: |
 | **96** | **3** | **1 / 100** | **3** | **0 / 100** |
 
-**[Daily research reports](research/README.md)** · 7 of 100 sessions recorded · [Latest PDF](research/007/report.pdf) · [Session protocol](research/PROTOCOL.md)
+**[Research reports](research/README.md)** · 7 of 100 sessions recorded · [Latest PDF](research/007/report.pdf) · [Session protocol](research/PROTOCOL.md)
 
 [How we coordinate AI research](RESEARCH.md) · [Replay the Lean proofs](lean/README.md) · [Tracker CSV](data/tracker.csv) · [Build history](https://github.com/eybmits/100-big-but-tractable-open-problems/actions/workflows/check.yml)
 

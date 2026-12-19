@@ -1,4 +1,4 @@
-"""Shared validation and Markdown views for the daily research archive."""
+"""Shared validation and Markdown views for the research archive."""
 
 import json
 from datetime import datetime, timedelta
@@ -121,8 +121,7 @@ def page(r, row):
         lines += [f"Early start for the {r['date']} session. Actual window "
                   f"{begin:%Y-%m-%d %H:%M:%S %Z} to {end:%Y-%m-%d %H:%M:%S %Z}.", ""]
     if r.get("after_early"):
-        lines += ["Requested start after the previous session began the evening before. "
-                  "The daily schedule continues tomorrow.", ""]
+        lines += ["Requested start after the previous session began the evening before.", ""]
     if result == "Interrupted":
         lines += ["**Session interrupted**", "", r["interruption"], ""]
     if result in SOLVED:
@@ -146,14 +145,14 @@ def directory(rows, entries):
     total = len(entries)
     solved = [k for k, r in entries.items() if r["outcome"] in SOLVED]
     lines = ["[All 100 problems](../README.md) · [Session protocol](PROTOCOL.md) · "
-             "[Research methods](../RESEARCH.md)", "", "# Daily research reports", "",
-             "One scheduled problem per day, in order from 001 to 100. GPT-6.3 Astra has up to three hours "
-             "to find and independently check a solution. Each report links the evidence and the "
-             "specific question left for the next investigation.", "",
-             f"**{total} of {len(rows)} sessions recorded** · **{len(solved)} full resolutions recorded during this pass**", ""]
+             "[Research methods](../RESEARCH.md)", "", "# Research reports", "",
+             "We start each session manually. The numbered archive began with a daily series. "
+             "We can revisit any result or choose a new question from the [problem index](../README.md#all-100-problems). "
+             "Each report links the evidence and records what remains to be checked.", "",
+             f"**{total} of {len(rows)} sessions recorded** · **{len(solved)} full resolution{'' if len(solved) == 1 else 's'} recorded**", ""]
     if total < len(rows):
         r = rows[total]
-        lines += [f"Up next · [{r['id']} · {r['problem']}](../problems/{r['id']}.md)", ""]
+        lines += [f"Next in numerical order · [{r['id']} · {r['problem']}](../problems/{r['id']}.md)", ""]
     if entries:
         lines += ["| Date | Problem | Outcome | Elapsed | Evidence |", "| --- | --- | --- | ---: | --- |"]
         for i, r in reversed(list(entries.items())):

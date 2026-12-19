@@ -117,12 +117,12 @@ def homepage(rows, entries):
     tops = [NOTICE, """
 # <img src="assets/100-open-problems.png" alt="100 Big but Tractable Open Problems" width="100%">
 
-Our goal is to solve these 100 problems. Each day, GPT-6.3 Astra tackles one question for up to three hours. Separate agents develop proofs, look for counterexamples and challenge proposed solutions. For each result, we want a written proof that a reader can follow and a Lean formalization that anyone can rerun.
+Our goal is to solve these 100 problems. We choose each question by hand and start a session when we have a specific idea to pursue or a result to check. We use GPT-6.3 Astra to develop proofs, look for counterexamples and challenge arguments. For each solution, we want a written proof that a reader can follow and a Lean formalization that anyone can rerun.
 """, f"""| 🟠 Open | 🟡 Review pending | ✅ Solved | 🔹 Lean · partial | ✅ Lean · full |
 | :---: | :---: | :---: | :---: | :---: |
 | **{opened}** | **{len(reviews)}** | **{closed} / {len(rows)}** | **{partial}** | **{complete} / {len(rows)}** |
 
-**[Daily research reports](research/README.md)** · {len(entries)} of {len(rows)} sessions recorded{latest} · [Session protocol](research/PROTOCOL.md)
+**[Research reports](research/README.md)** · {len(entries)} of {len(rows)} sessions recorded{latest} · [Session protocol](research/PROTOCOL.md)
 
 [How we coordinate AI research](RESEARCH.md) · [Replay the Lean proofs](lean/README.md) · [Tracker CSV](data/tracker.csv) · [Build history]({URL}/actions/workflows/check.yml)
 

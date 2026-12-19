@@ -2,11 +2,11 @@
 
 # How we work on the 100 problems
 
-The goal is to settle the questions by proof, counterexample or an exact answer. We also want to learn where AI can help a mathematician make progress. The [daily reports](research/README.md) record proposals, checks, remaining gaps and enough detail to reproduce the work.
+The goal is to settle the questions by proof, counterexample or an exact answer. We also want to learn where AI can help a mathematician make progress. The [research reports](research/README.md) record proposals, checks, remaining gaps and enough detail to reproduce the work.
 
 ## One research cycle
 
-The [daily research pass](research/PROTOCOL.md) takes one problem at a time in its original order. A coordinator divides the work between GPT-6.3 Astra agents and collects their evidence. They share a three-hour deadline. We publish the outcome after the search closes and reserve Lean formalization for a later pass.
+We choose a problem or revisit a specific claim, then [start a session manually](research/PROTOCOL.md). We decide how much time to spend and where an independent check would help. When we use GPT-6.3 Astra agents, a coordinator divides the work and collects the evidence. Lean formalization follows separately.
 
 | Step | Assignment | What the next person receives |
 | --- | --- | --- |
@@ -60,4 +60,4 @@ python3 ../scripts/check_axioms.py
 lake env leanchecker OpenProblems
 ```
 
-A full solution requires a written account and an explicit review of all hypotheses. A green check in the Lean column requires the corresponding code to build with no proof placeholders or unapproved axioms. The [automated checks](.github/workflows/check.yml) cover the files and formal proofs. Daily reports identify the independent checks performed. Human review and publication status are recorded separately when available.
+A full solution requires a written account and an explicit review of all hypotheses. A green check in the Lean column requires the corresponding code to build with no proof placeholders or unapproved axioms. The [automated checks](.github/workflows/check.yml) cover the files and formal proofs. Research reports identify the independent checks performed. Human review and publication status are recorded separately when available.

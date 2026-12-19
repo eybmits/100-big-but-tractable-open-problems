@@ -1,12 +1,12 @@
 [All 100 problems](../README.md) · [Session protocol](PROTOCOL.md) · [Research methods](../RESEARCH.md)
 
-# Daily research reports
+# Research reports
 
-One scheduled problem per day, in order from 001 to 100. GPT-6.3 Astra has up to three hours to find and independently check a solution. Each report links the evidence and the specific question left for the next investigation.
+We start each session manually. The numbered archive began with a daily series. We can revisit any result or choose a new question from the [problem index](../README.md#all-100-problems). Each report links the evidence and records what remains to be checked.
 
-**7 of 100 sessions recorded** · **1 full resolutions recorded during this pass**
+**7 of 100 sessions recorded** · **1 full resolution recorded**
 
-Up next · [008 · Hilbert's 12th problem](../problems/008.md)
+Next in numerical order · [008 · Hilbert's 12th problem](../problems/008.md)
 
 | Date | Problem | Outcome | Elapsed | Evidence |
 | --- | --- | --- | ---: | --- |

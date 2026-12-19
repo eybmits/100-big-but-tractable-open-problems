@@ -4,7 +4,7 @@
 
 **Interrupted** · 2026-12-14 · GPT-6.3 Astra · 3:00:00 elapsed · Project
 
-Requested start after the previous session began the evening before. The daily schedule continues tomorrow.
+Requested start after the previous session began the evening before.
 
 **Session interrupted**
 
