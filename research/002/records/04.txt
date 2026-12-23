@@ -1,2 +1,0 @@
-interval 500000000000001 1000000000000000 cutoff 151 sieve 3001
-bases 1776 after_sieve 15322402 probable 6145270 exact 35241 hits 0

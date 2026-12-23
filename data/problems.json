@@ -1,0 +1,1083 @@
+[
+  {
+    "slug": "birch-swinnerton-dyer",
+    "title": "Birch and Swinnerton-Dyer conjecture (rank part)",
+    "field": "Number theory",
+    "date": "2026-12-19",
+    "answer": "Proved",
+    "ai": "OpenAI, unreleased model",
+    "kind": "reasoning",
+    "question": "Does the L-function of an elliptic curve over the rationals vanish at s = 1 to exactly the order given by the rank of the curve?",
+    "result": "Yes, for every elliptic curve over the rationals. This is the version stated as a Millennium Prize Problem.",
+    "how": "The model wrote an 896-page manuscript. It builds on arithmetic tensor geometry, a method the same model had introduced in an earlier paper. It bounds how well tensors can be approximated at several places of a number field at once.",
+    "human": "OpenAI has not described the run for this result in detail.",
+    "status": "confirmed",
+    "checked": "Andrew Sutherland (MIT) rechecked the Lean proof with several independent checkers. Experts have not yet had time to work through the written proof.",
+    "left": "The full conjecture, with its exact formula for the leading coefficient, remains open over the rationals.",
+    "scope": "solved",
+    "sources": [
+      [
+        "Lean verification (MIT)",
+        "https://math.mit.edu/~drew/openai-bsd/"
+      ],
+      [
+        "Quanta",
+        "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem"
+      ],
+      [
+        "Scientific American",
+        "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/"
+      ],
+      [
+        "Arithmetic tensor geometry",
+        "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+      ]
+    ]
+  },
+  {
+    "slug": "whitehead-asphericity",
+    "title": "Whitehead asphericity conjecture",
+    "field": "Topology",
+    "date": "2026-12-14",
+    "answer": "Proved",
+    "ai": "ChatGPT 6.3 Astra",
+    "kind": "collaboration",
+    "question": "Is every connected subcomplex of an aspherical two-dimensional complex also aspherical?",
+    "result": "Yes.",
+    "how": "The proof reduces the question to solving nonsingular systems of equations over arbitrary groups. That solvability theorem comes from an earlier OpenAI preprint.",
+    "human": "Laurent Bartholdi, Vasily Ionin, Artem Kuzminskiy and Roman Mikhailov wrote the paper. They state that the model assisted with the proof of the main results and with a first draft.",
+    "status": "lean",
+    "checked": "The authors verified the main theorem in Lean, including the group theorem it relies on. No independent check found so far.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2612.22493"
+      ]
+    ]
+  },
+  {
+    "slug": "jacobson",
+    "title": "Jacobson’s conjecture",
+    "field": "Algebra",
+    "date": "2026-12-11",
+    "answer": "Disproved",
+    "ai": "Claude Fable 5.2, with ChatGPT-6 Astra",
+    "kind": "collaboration",
+    "question": "In a two-sided noetherian ring, do the powers of the Jacobson radical always intersect in zero?",
+    "result": "No. There is a complex algebra, noetherian on both sides, where the intersection is not zero.",
+    "how": "ChatGPT helped produce research notes over several months. Claude then reviewed them and explored new approaches. After about ten days it found the construction and the proof.",
+    "human": "Jason Fang ran the investigation. Fang and Jason Bell wrote the paper.",
+    "status": "preprint",
+    "checked": "Preprint. No Lean proof or independent check found so far.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2612.17947"
+      ]
+    ]
+  },
+  {
+    "slug": "abc",
+    "title": "abc conjecture",
+    "field": "Number theory",
+    "date": "2026-12-12",
+    "answer": "Proved",
+    "ai": "OpenAI, unreleased model; separately Claude",
+    "kind": "reasoning",
+    "question": "If a + b = c with no common factor, can c be much larger than the product of the distinct primes dividing a, b and c?",
+    "result": "No, in the precise sense conjectured by Masser and Oesterlé. The paper gives an explicit bound.",
+    "how": "OpenAI’s model derived it from an effective form of Vojta’s inequality, using arithmetic tensor geometry. Levent Alpöge, an anonymous collaborator and Claude announced a separate proof the same week.",
+    "human": "OpenAI has not described the run for this result in detail.",
+    "status": "confirmed",
+    "checked": "Andrew Sutherland (MIT) rechecked both Lean proofs with several independent checkers.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+      ],
+      [
+        "Lean verification of the OpenAI proof",
+        "https://math.mit.edu/~drew/abc/"
+      ],
+      [
+        "Lean verification of the Claude proof",
+        "https://math.mit.edu/~drew/alpoge-anon-claude/"
+      ]
+    ]
+  },
+  {
+    "slug": "sum-product",
+    "title": "Erdős–Szemerédi sum–product conjecture",
+    "field": "Number theory",
+    "date": "2026-12-07",
+    "answer": "Proved",
+    "ai": "Claude",
+    "kind": "collaboration",
+    "question": "Must every large finite set of integers have either close to |A|² different sums or close to |A|² different products?",
+    "result": "Yes.",
+    "how": "It is one of 41 statements announced together by Levent Alpöge and an anonymous collaborator, all with Lean proofs written with Claude.",
+    "human": "The division of work between the authors and Claude has not been published.",
+    "status": "confirmed",
+    "checked": "Andrew Sutherland (MIT) rechecked the Lean proof and published a readable edition of the code.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Lean verification",
+        "https://math.mit.edu/~drew/alpoge-anon-claude/"
+      ],
+      [
+        "Readable Lean edition",
+        "https://github.com/AndrewVSutherland/alpoge-anon-claude"
+      ]
+    ]
+  },
+  {
+    "slug": "smooth-poincare-4d",
+    "title": "Smooth Poincaré conjecture in dimension four",
+    "field": "Topology",
+    "date": "2026-12-04",
+    "answer": "Disproved",
+    "ai": "OpenAI, unreleased model; separately Claude",
+    "kind": "reasoning",
+    "question": "Is every smooth four-dimensional manifold that looks topologically like the 4-sphere also smoothly the same as the 4-sphere?",
+    "result": "No. Exotic four-spheres exist.",
+    "how": "The papers detect exotic spheres with Khovanov homology and with nonabelian monopoles. The Lean proof takes its own route: it builds the manifold by torus fillings and tells it apart from the sphere by counting monopoles. Three days later Anthropic released an independent Lean proof.",
+    "human": "OpenAI has not described the run for this result in detail.",
+    "status": "confirmed",
+    "checked": "Andrew Sutherland (MIT) rechecked both Lean proofs. They share no code.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Lean verification",
+        "https://math.mit.edu/~drew/exotic4sphere/"
+      ],
+      [
+        "Scope and papers",
+        "https://github.com/openai/math/blob/main/lean/docs/381.md"
+      ]
+    ]
+  },
+  {
+    "slug": "invariant-subspace",
+    "title": "Invariant subspace problem on Hilbert space",
+    "field": "Analysis",
+    "date": "2026-12-02",
+    "answer": "Disproved",
+    "ai": "Claude, internal research model",
+    "kind": "reasoning",
+    "question": "Does every bounded operator on a separable Hilbert space have a closed invariant subspace other than zero and the whole space?",
+    "result": "No. The paper constructs an operator that has none.",
+    "how": "The operator is a limit of nilpotent operators on growing finite-dimensional spaces. Each step takes many copies of the previous operator and perturbs them slightly.",
+    "human": "The paper lists Claude as its author. Anthropic released it.",
+    "status": "lean",
+    "checked": "Lean proof released by Anthropic. No independent check found so far.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper and Lean proof",
+        "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces"
+      ]
+    ]
+  },
+  {
+    "slug": "hadwiger-covering-3d",
+    "title": "Hadwiger’s covering conjecture in three dimensions",
+    "field": "Geometry",
+    "date": "2026-11-24",
+    "answer": "Proved",
+    "ai": "Gemini 4 Carbon",
+    "kind": "agents",
+    "question": "Can every convex body in space be covered by eight slightly smaller copies of itself?",
+    "result": "Yes.",
+    "how": "An experimental search harness built on Gemini 4 Carbon found the proof with minimal human steering. A second harness wrote the Lean proof.",
+    "human": "Dror Aiger, Sariel Har-Peled and Goran Žužić checked the mathematics and rewrote the presentation.",
+    "status": "lean",
+    "checked": "Lean proof, and checked by the three authors. No independent check found so far.",
+    "left": "The conjecture in higher dimensions is not covered.",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2611.32334"
+      ]
+    ]
+  },
+  {
+    "slug": "visibility-vc-dimension",
+    "title": "VC-dimension of visibility in simple polygons",
+    "field": "Geometry",
+    "date": "2026-11-24",
+    "answer": "Exactly six",
+    "ai": "Gemini 4 Carbon, with a SAT solver",
+    "kind": "agents",
+    "question": "How many points in a simple polygon can be placed so that every subset of them is exactly what some viewer sees?",
+    "result": "Six. The best upper bound had been 14.",
+    "how": "The proof splits a hypothetical set of seven points into 74 cases and turns each one into Boolean constraints. A SAT solver rules out all 74. The proof was found with a search harness on Gemini 4 Carbon.",
+    "human": "Dror Aiger and Sariel Har-Peled built the harness, steered the search, verified the proof and wrote the paper.",
+    "status": "lean",
+    "checked": "An independent program checks the solver’s certificates. A Lean proof confirms the bound, assuming a stated interface for simple polygons.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2611.31760"
+      ],
+      [
+        "Lean proof",
+        "https://github.com/sarielhp/vc_vis_6"
+      ]
+    ]
+  },
+  {
+    "slug": "matrix-multiplication-exponent",
+    "title": "Exponent of matrix multiplication",
+    "field": "Theoretical computer science",
+    "date": "2026-11-24",
+    "answer": "Exactly 9/4",
+    "ai": "OpenAI, unreleased model",
+    "kind": "reasoning",
+    "question": "What is the smallest ω such that two n × n matrices can be multiplied in about n^ω operations? It was widely conjectured to be 2.",
+    "result": "ω = 9/4 over every field.",
+    "how": "A paper from October gave the upper bound. The November paper proves the matching lower bound: a faster algorithm would compress tensor networks so much that it breaks a lower bound for testing whether lists contain repeated entries.",
+    "human": "Other researchers extended the upper bound to every field. OpenAI has not described the run for the lower bound in detail.",
+    "status": "lean",
+    "checked": "OpenAI lists Lean proofs for both papers. No independent check of the lower bound found so far.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Upper bound",
+        "https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf"
+      ],
+      [
+        "Lower bound",
+        "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
+      ]
+    ]
+  },
+  {
+    "slug": "vp-vnp",
+    "title": "VP versus VNP",
+    "field": "Theoretical computer science",
+    "date": "2026-11-23",
+    "answer": "Proved different",
+    "ai": "Claude, internal research model; separately OpenAI",
+    "kind": "reasoning",
+    "question": "Are there polynomials that are easy to define, such as the permanent, but too expensive to compute with additions and multiplications? This is the algebraic version of P versus NP.",
+    "result": "Yes. VP ≠ VNP over every field.",
+    "how": "The proof shows that circuits for the permanent need more than polynomially many gates. Anthropic and OpenAI released separate papers on the same day.",
+    "human": "Anthropic’s paper lists Claude as its author and says an internal model discovered the result.",
+    "status": "lean",
+    "checked": "Both companies released Lean proofs. No independent check found so far.",
+    "left": "P versus NP itself is not settled by this.",
+    "scope": "solved",
+    "sources": [
+      [
+        "Claude’s paper and Lean proof",
+        "https://github.com/anthropics/formal-math/tree/main/vp-vnp"
+      ],
+      [
+        "OpenAI’s paper",
+        "https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf"
+      ]
+    ]
+  },
+  {
+    "slug": "riemann-hypothesis",
+    "title": "Riemann hypothesis",
+    "field": "Number theory",
+    "date": "2026-11-20",
+    "answer": "Proved",
+    "ai": "Claude",
+    "kind": "collaboration",
+    "question": "Do all nontrivial zeros of the Riemann zeta function lie on the line with real part 1/2?",
+    "result": "Yes. The proof also covers the generalized version for Dirichlet L-functions.",
+    "how": "The argument descends from Stepanov’s proof of the analogous statement over function fields. Long chains of theta lifts take the place of multiplicity, which is hard to find over the integers.",
+    "human": "Levent Alpöge writes that they first combined two ideas in a toy setting and guided Claude to the analogous real one. From there Claude went far ahead of them.",
+    "status": "confirmed",
+    "checked": "The Lean FRO and the Mathlib Initiative certified the statement and the proof. Andrew Sutherland (MIT) also checked a much shorter version. When that version came out, no mathematician had read it through yet.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Statement by the Lean community",
+        "https://leanprover-community.github.io/blog/posts/riemann-hypothesis"
+      ],
+      [
+        "Alpöge’s remarks",
+        "https://alpo.ge/remark.pdf"
+      ],
+      [
+        "Shorter Lean proof",
+        "https://github.com/lsernau/grh-lean"
+      ],
+      [
+        "Verification of the shorter proof",
+        "https://math.mit.edu/~drew/shortgrh/"
+      ]
+    ]
+  },
+  {
+    "slug": "navier-stokes",
+    "title": "Navier–Stokes regularity",
+    "field": "Partial differential equations",
+    "date": "2026-11-20",
+    "answer": "Blow-up claimed",
+    "ai": "Claude and OpenAI models",
+    "kind": "collaboration",
+    "question": "Do smooth three-dimensional fluid flows always stay smooth, or can their speed become infinite in finite time?",
+    "result": "They can blow up, even without an external force, according to the paper.",
+    "how": "The proof starts from an approximate solution found by computer, called a certificate. It shows that an exact solution lies nearby and repeats itself at smaller and smaller scales until it blows up.",
+    "human": "Tristan Buckmaster and Levent Alpöge wrote the paper with AI assistance. OpenAI had announced a blow-up with an external force in September. Who came first is disputed.",
+    "status": "preprint",
+    "checked": "A Lean proof is public. The certificate was not in the release of 20 November, and the interval-arithmetic computation that checks it is outside the Lean proof.",
+    "left": "The certificate still needs an independent check.",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper and Lean proof",
+        "https://github.com/tristanbuckmaster/navier-stokes"
+      ],
+      [
+        "Scientific American",
+        "https://www.scientificamerican.com/article/ai-just-solved-the-real-navier-stokes-problem"
+      ]
+    ]
+  },
+  {
+    "slug": "aaronson-ambainis",
+    "title": "Aaronson–Ambainis conjecture",
+    "field": "Quantum computing",
+    "date": "2026-11-06",
+    "answer": "Proved",
+    "ai": "PSI research system on an Anthropic model",
+    "kind": "agents",
+    "question": "Does every bounded low-degree polynomial on the Boolean cube have a variable with noticeable influence?",
+    "result": "Yes. So on most inputs, a classical algorithm can match a quantum query algorithm with only polynomially more queries. Large quantum speedups in this model need structure in the input.",
+    "how": "A research system ran instances of a non-public Anthropic model. It had a complete proof on the third day and then improved the bound twice.",
+    "human": "David Turturean of Physical Superintelligence (PSI) is the author of the paper.",
+    "status": "confirmed",
+    "checked": "Accepted by Lean. Guy Blanc, Jordan Docter, Carmen Strassle and Li-Yang Tan worked through the proof and published an exposition.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2611.09773"
+      ],
+      [
+        "Exposition",
+        "https://arxiv.org/abs/2611.11626"
+      ],
+      [
+        "Lean proof",
+        "https://github.com/physical-superintelligence/aaronson-ambainis"
+      ],
+      [
+        "How it was found",
+        "https://psi.inc/research/aaronson-ambainis"
+      ]
+    ]
+  },
+  {
+    "slug": "yang-mills-existence",
+    "title": "Existence of quantum Yang–Mills theory",
+    "field": "Mathematical physics",
+    "date": "2026-10-26",
+    "answer": "Existence proved",
+    "ai": "OpenAI, unreleased model",
+    "kind": "reasoning",
+    "question": "Can the quantum field theory behind the strong force be constructed rigorously in four dimensions?",
+    "result": "Yes, for every simple compact gauge group. The theory is built as a limit of lattice gauge theory.",
+    "how": "The proof takes the continuum limit of Wilson’s lattice theory at fixed volume, then an infinite-volume limit by compactness. It then recovers a quantum field theory from the correlation functions.",
+    "human": "A committee chaired by David Gross examined the result for the physics community.",
+    "status": "confirmed",
+    "checked": "The committee rebuilt the Lean proof, audited its axioms and reviewed the definitions.",
+    "left": "The mass gap, the other half of the Millennium Prize Problem, is open. So is uniqueness of the infinite-volume limit.",
+    "scope": "solved",
+    "sources": [
+      [
+        "Committee statement",
+        "https://www.kitp.ucsb.edu/sites/default/files/3rd-Statement-About-Quantum-YangMills-Theory_Nov-9.pdf"
+      ],
+      [
+        "Assessment",
+        "https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf"
+      ]
+    ]
+  },
+  {
+    "slug": "exponential-time-hypothesis",
+    "title": "Exponential Time Hypothesis",
+    "field": "Theoretical computer science",
+    "date": "2026-10-25",
+    "answer": "Disproved",
+    "ai": "OpenAI, unreleased model; separately Claude",
+    "kind": "reasoning",
+    "question": "Does solving 3-SAT with n variables need time exponential in n?",
+    "result": "No. It can be done in time 2^o(n), slightly faster than exponential.",
+    "how": "The result is an explicit algorithm. It replaces the clauses with low-degree polynomials and counts their common zeros, sharing work across many parts of the formula.",
+    "human": "Anthropic released its own algorithm and proof at the same time.",
+    "status": "lean",
+    "checked": "Both companies released Lean proofs. No independent check found so far.",
+    "left": "This does not show that 3-SAT is easy. P versus NP stays open.",
+    "scope": "solved",
+    "sources": [
+      [
+        "OpenAI’s paper",
+        "https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf"
+      ],
+      [
+        "Claude’s paper and Lean proof",
+        "https://github.com/anthropics/formal-math/tree/main/eth"
+      ]
+    ]
+  },
+  {
+    "slug": "3sum-apsp",
+    "title": "3SUM and all-pairs shortest paths",
+    "field": "Theoretical computer science",
+    "date": "2026-10-05",
+    "answer": "Hypotheses disproved",
+    "ai": "Claude, internal research model",
+    "kind": "reasoning",
+    "question": "Are the textbook running times for 3SUM (n²) and all-pairs shortest paths (n³) essentially the best possible?",
+    "result": "No. The new algorithms run in O(n^1.9992) and O(n^2.9995).",
+    "how": "Claude had been asked to check cryptographic constructions that rely on a related problem. It found an algorithm that breaks the assumption instead. The session used 16 million output tokens with no human input. The algorithm modifies Coppersmith’s fast rectangular matrix multiplication so that it computes only the entries that are needed.",
+    "human": "Josh Alman and Virginia Vassilevska Williams worked to understand, simplify, strengthen and extend it, and wrote the paper.",
+    "status": "confirmed",
+    "checked": "Two experts in the field reworked the proof and take responsibility for it. Anthropic also released a Lean proof.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2610.06783"
+      ],
+      [
+        "Lean proof",
+        "https://github.com/anthropics/formal-math/tree/main/3sum-apsp"
+      ]
+    ]
+  },
+  {
+    "slug": "eternal-domination",
+    "title": "Gamma–theta conjecture for eternal domination",
+    "field": "Combinatorics",
+    "date": "2026-09-10",
+    "answer": "Disproved",
+    "ai": "GPT-6 Astra",
+    "kind": "construction",
+    "question": "If a graph’s domination number equals its eternal domination number, must both equal its clique covering number?",
+    "result": "No. A graph with 243 vertices breaks it.",
+    "how": "GPT-6 Astra found the graph in an experiment run by Epoch AI.",
+    "human": "Tom Adamczewski set up the experiment. William Klostermeyer wrote the paper with them.",
+    "status": "preprint",
+    "checked": "Preprint with an expert as co-author.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2609.11500"
+      ]
+    ]
+  },
+  {
+    "slug": "koethe",
+    "title": "Köthe conjecture",
+    "field": "Algebra",
+    "date": "2026-09-04",
+    "answer": "Disproved",
+    "ai": "GPT-6 Astra",
+    "kind": "formal",
+    "question": "Is the sum of two nil left ideals in a ring always nil?",
+    "result": "No. The question had been open since 1930.",
+    "how": "The model tried all 222 open statements in a collection of formalized problems, once each, with a budget of $1,000 and 96 hours per statement. It worked in a sandbox with Lean, SageMath and Python. This proof cost $432.",
+    "human": "No human saw or steered the search. Tom Adamczewski ran the evaluation for Epoch AI.",
+    "status": "confirmed",
+    "checked": "Verified in Lean. The ring theorists Bernhard Böhmler and René Marczinzik checked the mathematics and co-wrote a paper on it.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2609.07996"
+      ],
+      [
+        "Lean proof and run details",
+        "https://github.com/tadamcz/koethe"
+      ]
+    ]
+  },
+  {
+    "slug": "percolation",
+    "title": "Critical percolation in every dimension",
+    "field": "Probability",
+    "date": "2026-08-28",
+    "answer": "Proved",
+    "ai": "Claude",
+    "kind": "reasoning",
+    "question": "At the critical point of bond percolation on a grid, is there never an infinite cluster?",
+    "result": "Yes, in every dimension from 2 up. Dimensions 3 to 10 had been open.",
+    "how": "Kozma and Nitzan had reduced the question to an inequality on finite graphs. Claude proved a stronger version of that inequality.",
+    "human": "Justin Leder directed the work. No human wrote or edited the Lean code.",
+    "status": "lean",
+    "checked": "Lean proof released by Anthropic. No independent check found so far.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Lean proof",
+        "https://github.com/anthropics/formal-math/blob/795efb86f191735c5481675763537cfb4ff37e55/percolation/README.md"
+      ],
+      [
+        "Kozma and Nitzan’s reduction",
+        "https://arxiv.org/abs/2401.12397"
+      ]
+    ]
+  },
+  {
+    "slug": "six-sphere",
+    "title": "Hopf problem: a complex structure on the 6-sphere",
+    "field": "Geometry",
+    "date": "2026-08-24",
+    "answer": "It has one",
+    "ai": "Claude",
+    "kind": "construction",
+    "question": "Can the six-dimensional sphere be described with complex coordinates?",
+    "result": "Yes. There is a whole family of such structures.",
+    "how": "Claude built a family of two-dimensional complex tori over a sphere and filled in three special points, so that the total space is the 6-sphere.",
+    "human": "Levent Alpöge directed the work. How they and Claude interacted has not been documented.",
+    "status": "confirmed",
+    "checked": "Philip Engel published a self-contained proof. Boris Alexeev released a Lean proof.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Manuscript",
+        "https://alpo.ge/s6.pdf"
+      ],
+      [
+        "Engel’s proof",
+        "https://arxiv.org/abs/2609.38442"
+      ],
+      [
+        "Lean proof",
+        "https://github.com/plby/HopfProblem"
+      ]
+    ]
+  },
+  {
+    "slug": "sendov",
+    "title": "Sendov’s conjecture",
+    "field": "Analysis",
+    "date": "2026-08-03",
+    "answer": "Proved",
+    "ai": "GPT-5.6 Pro",
+    "kind": "reasoning",
+    "question": "If all zeros of a polynomial lie in the unit disk, does each zero have a critical point within distance one?",
+    "result": "Yes, for every degree.",
+    "how": "The proof assumes a counterexample and derives two inequalities that contradict each other. Exact rational arithmetic covers the middle degrees and estimates cover the large ones.",
+    "human": "Lech Mazur designed the workflow, ran the model, and selected and reconciled its outputs.",
+    "status": "confirmed",
+    "checked": "Terence Tao simplified the argument, proved a stronger conjecture with it, and produced a shorter Lean proof.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf"
+      ],
+      [
+        "Tao’s account",
+        "https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture"
+      ],
+      [
+        "Tao’s Lean proof",
+        "https://github.com/teorth/sendov"
+      ]
+    ]
+  },
+  {
+    "slug": "non-sofic-groups",
+    "title": "Existence of non-sofic groups",
+    "field": "Algebra",
+    "date": "2026-08-01",
+    "answer": "Proved",
+    "ai": "GPT-6 Astra, pre-release",
+    "kind": "reasoning",
+    "question": "Can every countable group be approximated by finite permutations?",
+    "result": "No. The paper gives an explicit group that cannot.",
+    "how": "The model combined earlier work by Kun and Thom with a matching argument on expander graphs. It realized the group using the binary Leavitt algebra and Thompson’s group V.",
+    "human": "OpenAI says finding all ten results in this release used tokens worth about $2,000. Humans prepared the manuscripts with the same model.",
+    "status": "lean",
+    "checked": "Lean proof by OpenAI. A later audit of published reviews found no confirmed error, and other work has since reused the proof idea.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Ten advances (OpenAI)",
+        "https://openai.com/index/ten-advances-in-mathematics/"
+      ],
+      [
+        "Lean proofs",
+        "https://github.com/openai/ten-proofs"
+      ],
+      [
+        "Audit",
+        "https://arxiv.org/abs/2608.14673"
+      ]
+    ]
+  },
+  {
+    "slug": "connes-rigidity",
+    "title": "Connes’s rigidity conjecture",
+    "field": "Analysis",
+    "date": "2026-08-01",
+    "answer": "Disproved",
+    "ai": "GPT-6 Astra, pre-release",
+    "kind": "construction",
+    "question": "Does the von Neumann algebra of a group with property (T) and infinite conjugacy classes determine the group?",
+    "result": "No. Infinitely many different groups share the same algebra.",
+    "how": "The model constructed an infinite family of groups with property (T) that all have the same von Neumann algebra.",
+    "human": "OpenAI says finding all ten results in this release used tokens worth about $2,000. Humans prepared the manuscripts with the same model.",
+    "status": "confirmed",
+    "checked": "Lean proof by OpenAI. Later research confirms that the conjecture is false, though not the stronger infinite-family statement.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Ten advances (OpenAI)",
+        "https://openai.com/index/ten-advances-in-mathematics/"
+      ],
+      [
+        "Lean proofs",
+        "https://github.com/openai/ten-proofs"
+      ],
+      [
+        "Audit",
+        "https://arxiv.org/abs/2608.14673"
+      ]
+    ]
+  },
+  {
+    "slug": "quantum-parallel-repetition",
+    "title": "Quantum parallel repetition",
+    "field": "Quantum computing",
+    "date": "2026-08-01",
+    "answer": "Proved",
+    "ai": "GPT-6 Astra, pre-release",
+    "kind": "reasoning",
+    "question": "If two entangled players cannot always win a game, does their chance of winning many copies at once fall exponentially?",
+    "result": "Yes, for every finite two-player game.",
+    "how": "The proof extends the classical parallel repetition theorem to all entangled two-player games. Before, this was known only for special classes.",
+    "human": "OpenAI says finding all ten results in this release used tokens worth about $2,000. Humans prepared the manuscripts with the same model.",
+    "status": "lean",
+    "checked": "Lean proof by OpenAI. A later audit of published reviews found no confirmed error.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Ten advances (OpenAI)",
+        "https://openai.com/index/ten-advances-in-mathematics/"
+      ],
+      [
+        "Lean proofs",
+        "https://github.com/openai/ten-proofs"
+      ],
+      [
+        "Audit",
+        "https://arxiv.org/abs/2608.14673"
+      ]
+    ]
+  },
+  {
+    "slug": "crouzeix",
+    "title": "Crouzeix’s conjecture",
+    "field": "Analysis",
+    "date": "2026-07-27",
+    "answer": "Proved",
+    "ai": "GPT-5.6 Sol",
+    "kind": "agents",
+    "question": "Is the norm of p(A) at most twice the maximum of |p| on the numerical range of the matrix A?",
+    "result": "Yes, for every matrix and every polynomial.",
+    "how": "The key theorem came out of a run of about sixteen hours without intervention. The prompt had the model start many subagents on different approaches, attack each candidate proof, and drop a strategy only after finding a counterexample.",
+    "human": "Shanmu Jin, a neurosurgery resident, adapted a prompt OpenAI had used for the cycle double cover conjecture. The prompt is public.",
+    "status": "confirmed",
+    "checked": "Checked by Michel Crouzeix, Anne Greenbaum and Alex Townsend. Emiel Lorist and Felix Schwenninger found a second, shorter proof.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "How it was solved",
+        "https://alextownsend.net/essays/SIAMNews_CrouzeixConjecture.pdf"
+      ],
+      [
+        "Second proof",
+        "https://arxiv.org/abs/2608.03841"
+      ]
+    ]
+  },
+  {
+    "slug": "jacobian",
+    "title": "Jacobian conjecture in dimension three and higher",
+    "field": "Algebra",
+    "date": "2026-07-19",
+    "answer": "Disproved",
+    "ai": "Claude Fable 5",
+    "kind": "construction",
+    "question": "If a polynomial map has a constant, nonzero Jacobian determinant, must it have a polynomial inverse?",
+    "result": "No. A short map in three variables is a counterexample.",
+    "how": "The map has determinant −2 everywhere but sends different points to the same place:\n\n```math\nF(x,y,z)=\\bigl((1+xy)^3z+y^2(1+xy)(4+3xy),\\; y+3x(1+xy)^2z+3xy^2(4+3xy),\\; 2x-3x^2y-x^3z\\bigr)\n```\n\nFor example, $F(0,2,-16)=F(1,-1,5)=(0,2,0)$. How Claude arrived at it has not been published.",
+    "human": "Levent Alpöge posted the counterexample and credited it to Claude. Akhil Mathew had suggested the question.",
+    "status": "confirmed",
+    "checked": "Several mathematicians confirmed it. You can too: [checks/jacobian.py](../checks/jacobian.py) verifies the determinant and the collision with exact arithmetic.",
+    "left": "The original question in two variables is still open.",
+    "scope": "solved",
+    "sources": [
+      [
+        "Tao’s account",
+        "https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/"
+      ],
+      [
+        "MathWorld",
+        "https://mathworld.wolfram.com/JacobianConjecture.html"
+      ],
+      [
+        "The Conversation, via ScienceDaily",
+        "https://www.sciencedaily.com/releases/2026/08/260804034634.htm"
+      ]
+    ]
+  },
+  {
+    "slug": "cycle-double-cover",
+    "title": "Cycle double cover conjecture",
+    "field": "Combinatorics",
+    "date": "2026-07-16",
+    "answer": "Proved",
+    "ai": "GPT-5.6 Sol Ultra",
+    "kind": "reasoning",
+    "question": "Does every graph without a bridge have a collection of cycles that covers each edge exactly twice?",
+    "result": "Yes.",
+    "how": "The proof labels edges with elements of a group of order eight, using the known 8-flow theorem. It then turns those labels into pairs, which comes down to elementary linear algebra.",
+    "human": "OpenAI states that the proof is entirely due to the model. The text was written with Codex.",
+    "status": "confirmed",
+    "checked": "Sang-il Oum and Jim Geelen each published an exposition of the proof.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf"
+      ],
+      [
+        "Oum’s exposition",
+        "https://arxiv.org/abs/2607.16356"
+      ],
+      [
+        "Geelen’s notes",
+        "https://arxiv.org/abs/2607.15399"
+      ]
+    ]
+  },
+  {
+    "slug": "nine-erdos-problems",
+    "title": "Nine Erdős problems by formal proof search",
+    "field": "Several fields",
+    "date": "2026-05-21",
+    "answer": "9 of 353 solved",
+    "ai": "Google DeepMind prover agent",
+    "kind": "formal",
+    "question": "How many open Erdős problems can an AI settle if it must write every proof in Lean?",
+    "result": "Nine of the 353 it tried. It also proved 44 of 492 conjectures from the OEIS.",
+    "how": "The agent writes Lean proofs, runs the checker and uses its error messages. It cost a few hundred dollars per problem.",
+    "human": "The authors ran the evaluation. The search itself was autonomous.",
+    "status": "lean",
+    "checked": "Every proof is checked by Lean. Terence Tao’s wiki lists which problems were new and which had earlier partial results.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2605.22763"
+      ],
+      [
+        "Tao’s wiki",
+        "https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems"
+      ]
+    ]
+  },
+  {
+    "slug": "unit-distance",
+    "title": "Erdős unit distance problem",
+    "field": "Geometry",
+    "date": "2026-05-20",
+    "answer": "Disproved",
+    "ai": "OpenAI, unreleased model",
+    "kind": "reasoning",
+    "question": "Can n points in the plane have many more pairs at distance exactly one than a square grid does?",
+    "result": "Yes, by a polynomial factor. Erdős had conjectured the opposite in 1946.",
+    "how": "The construction uses algebraic number theory. According to Arul Shankar, most of the model’s reasoning went into building a counterexample, not into proving the bound that most experts believed.",
+    "human": "OpenAI tested the model on a collection of Erdős problems. It was a general model with no special setup for mathematics.",
+    "status": "confirmed",
+    "checked": "External mathematicians, among them Noga Alon and Tim Gowers, checked the proof and published a shorter version.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Announcement",
+        "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+      ],
+      [
+        "Shorter, human-verified proof",
+        "https://arxiv.org/abs/2605.20695"
+      ]
+    ]
+  },
+  {
+    "slug": "erdos-1196",
+    "title": "Erdős problem 1196 on primitive sets",
+    "field": "Number theory",
+    "date": "2026-04-13",
+    "answer": "Proved",
+    "ai": "GPT-5.4 Pro",
+    "kind": "reasoning",
+    "question": "How large can the Erdős sum of a set of large integers be if no member divides another?",
+    "result": "The 1966 conjecture of Erdős, Sárközy and Szemerédi holds.",
+    "how": "The model’s output suggested Markov chains weighted by the von Mangoldt function. That idea had been overlooked since 1935, and it also settles several related conjectures.",
+    "human": "Six mathematicians developed the idea into a general method.",
+    "status": "confirmed",
+    "checked": "The authors worked the method out in full. Terence Tao wrote an account of it.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2605.00301"
+      ],
+      [
+        "Tao’s account",
+        "https://terrytao.wordpress.com/2026/05/03/primitive-sets-and-von-mangoldt-chains-erdos-problem-1196-and-beyond/"
+      ]
+    ]
+  },
+  {
+    "slug": "erdos-728",
+    "title": "Erdős problem 728 on factorials",
+    "field": "Number theory",
+    "date": "2026-01-06",
+    "answer": "Proved",
+    "ai": "GPT-5.2 Pro and Aristotle",
+    "kind": "formal",
+    "question": "Can a!·b! divide n!·(a+b−n)! when a + b exceeds n by about log n?",
+    "result": "Yes, infinitely often.",
+    "how": "GPT-5.2 Pro found the argument and Harmonic’s Aristotle turned it into a Lean proof. It counts carries when a number is doubled in different prime bases.",
+    "human": "Kevin Barreto operated the systems. It is regarded as the first Erdős problem solved autonomously by AI.",
+    "status": "confirmed",
+    "checked": "Checked by Lean. Nat Sothanaphan translated the proof into ordinary mathematics. Closely related earlier work by Pomerance was found around the same time.",
+    "left": "",
+    "scope": "solved",
+    "sources": [
+      [
+        "Write-up",
+        "https://arxiv.org/abs/2601.07421"
+      ],
+      [
+        "Tao’s wiki",
+        "https://github.com/teorth/erdosproblems/wiki/Notable-cases-of-AI-contributions-to-Erd%C5%91s-problems"
+      ]
+    ]
+  },
+  {
+    "slug": "hadamard-668",
+    "title": "Hadamard matrices of order 668 and eleven more",
+    "field": "Combinatorics",
+    "date": "2026-08-12",
+    "answer": "12 missing orders found",
+    "ai": "Claude, unreleased model",
+    "kind": "construction",
+    "question": "Is there a Hadamard matrix for every order divisible by four?",
+    "result": "Constructions now exist for every such order below 2000. Order 668 had been the smallest open case since 2005.",
+    "how": "Claude and three people constructed the matrices. The method was posted as a puzzle, not as a paper.",
+    "human": "Levent Alpöge, Philippe Voinov and Saul Reynolds-Haertle. How much of the idea came from them is not documented.",
+    "status": "confirmed",
+    "checked": "Epoch AI lists order 668 as provisionally solved by AI, and MathWorld records all twelve orders.",
+    "left": "The conjecture for all orders.",
+    "scope": "progress",
+    "sources": [
+      [
+        "Epoch AI",
+        "https://epoch.ai/frontiermath/open-problems/hadamard"
+      ],
+      [
+        "MathWorld",
+        "https://mathworld.wolfram.com/HadamardMatrix.html"
+      ]
+    ]
+  },
+  {
+    "slug": "zeta-zeros",
+    "title": "Zeros of the zeta function on the critical line",
+    "field": "Number theory",
+    "date": "2026-08-10",
+    "answer": "41.6% → 67.2%",
+    "ai": "Claude, unreleased model",
+    "kind": "agents",
+    "question": "What share of the zeta function’s zeros can be proved to lie on the critical line?",
+    "result": "More than two thirds. The record had been 41.6%.",
+    "how": "Asked to try the Riemann hypothesis, Claude first tested 650 ideas that failed. In a second session it coordinated about 60 subagents for a day and a half and found a new way to combine earlier results by Aryan, by Baluyot and co-authors, and by Bombieri.",
+    "human": "Jarred Sumner, who is not a mathematician, mostly sent encouragement. Levent Alpöge and Ralph Furman validated the proof.",
+    "status": "confirmed",
+    "checked": "Verified in Lean. Youness Lamzouri published a simpler proof.",
+    "left": "Superseded in November 2026 by the [proof of the Riemann hypothesis](riemann-hypothesis.md).",
+    "scope": "progress",
+    "sources": [
+      [
+        "How it was found",
+        "https://www.anthropic.com/research/riemann-zeta"
+      ],
+      [
+        "Paper",
+        "https://arxiv.org/abs/2608.13637"
+      ],
+      [
+        "Lamzouri’s proof",
+        "https://arxiv.org/abs/2609.02882"
+      ]
+    ]
+  },
+  {
+    "slug": "borsuk-63",
+    "title": "Borsuk’s conjecture in dimension 63",
+    "field": "Geometry",
+    "date": "2026-05-26",
+    "answer": "64 → 63",
+    "ai": "GPT-5.5 Pro",
+    "kind": "construction",
+    "question": "What is the smallest dimension in which some set cannot be cut into d + 1 pieces of smaller diameter?",
+    "result": "At most 63. The record had been 64.",
+    "how": "The model found a way to drop one dimension from a known construction based on a graph with 416 vertices.",
+    "human": "Max Grinzstajn prompted the model.",
+    "status": "preprint",
+    "checked": "The repository includes an exact verification script and certificates that can be checked separately in Sage.",
+    "left": "The exact smallest dimension.",
+    "scope": "progress",
+    "sources": [
+      [
+        "Proof and checks",
+        "https://github.com/maaxgrin/borsuk-63-counterexample"
+      ]
+    ]
+  },
+  {
+    "slug": "ramsey-numbers",
+    "title": "Lower bounds for nine Ramsey numbers",
+    "field": "Combinatorics",
+    "date": "2026-03-10",
+    "answer": "9 bounds improved",
+    "ai": "AlphaEvolve",
+    "kind": "evolutionary",
+    "question": "How large can a graph be without a clique of size r or an independent set of size s?",
+    "result": "Better lower bounds for nine cases, for example R(4,20) ≥ 237, up from 234.",
+    "how": "AlphaEvolve let a language model rewrite search programs and kept the ones that scored best. One general method produced all nine results.",
+    "human": "Ansh Nagda, Prabhakar Raghavan and Abhradeep Thakurta ran the experiments at Google.",
+    "status": "preprint",
+    "checked": "Each bound comes with an explicit graph, which a program can check.",
+    "left": "The exact values.",
+    "scope": "progress",
+    "sources": [
+      [
+        "Paper",
+        "https://arxiv.org/abs/2603.09172"
+      ]
+    ]
+  },
+  {
+    "slug": "alphaevolve-2025",
+    "title": "4 × 4 matrix products and the kissing number in dimension 11",
+    "field": "Mathematics and computer science",
+    "date": "2025-05-14",
+    "answer": "49 → 48 and 592 → 593",
+    "ai": "AlphaEvolve",
+    "kind": "evolutionary",
+    "question": "How few multiplications does a 4 × 4 matrix product need? How many equal spheres can touch one sphere in dimension 11?",
+    "result": "48 multiplications for complex matrices, down from 49. At least 593 spheres, up from 592.",
+    "how": "Gemini models proposed changes to a program, automatic evaluators scored them, and the best versions were developed further.",
+    "human": "Google DeepMind built the evaluators and chose the problems.",
+    "status": "confirmed",
+    "checked": "Both results are explicit objects that can be checked by direct computation.",
+    "left": "The optimal values.",
+    "scope": "progress",
+    "sources": [
+      [
+        "Announcement",
+        "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+      ],
+      [
+        "Paper",
+        "https://arxiv.org/abs/2506.13131"
+      ]
+    ]
+  },
+  {
+    "slug": "cap-set",
+    "title": "Cap sets in dimension 8",
+    "field": "Combinatorics",
+    "date": "2023-12-14",
+    "answer": "Size 512",
+    "ai": "FunSearch",
+    "kind": "evolutionary",
+    "question": "How many points can you choose in an n-dimensional grid of side 3 with no three on a line?",
+    "result": "A set of 512 points in dimension 8, larger than any known before, and a better asymptotic lower bound.",
+    "how": "FunSearch evolved short programs. A language model wrote new versions and an evaluator ran and scored each one. The result is a readable program that builds the set.",
+    "human": "Mathematicians read the winning programs to understand the structure.",
+    "status": "confirmed",
+    "checked": "Published in Nature.",
+    "left": "The true growth rate.",
+    "scope": "progress",
+    "sources": [
+      [
+        "Paper",
+        "https://www.nature.com/articles/s41586-023-06924-6"
+      ],
+      [
+        "Announcement",
+        "https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/"
+      ]
+    ]
+  },
+  {
+    "slug": "alphatensor",
+    "title": "4 × 4 matrix products with 0 and 1",
+    "field": "Theoretical computer science",
+    "date": "2022-10-05",
+    "answer": "49 → 47",
+    "ai": "AlphaTensor",
+    "kind": "rl",
+    "question": "How few multiplications does a 4 × 4 matrix product need over the field with two elements?",
+    "result": "47, down from 49. It was the first improvement on Strassen’s method for this case in 50 years.",
+    "how": "The search was turned into a single-player game about splitting a tensor into simple pieces. An agent based on AlphaZero learned to play it by reinforcement learning.",
+    "human": "Google DeepMind designed the game.",
+    "status": "confirmed",
+    "checked": "Published in Nature. The algorithm can be checked by direct computation.",
+    "left": "The minimum number.",
+    "scope": "progress",
+    "sources": [
+      [
+        "Paper",
+        "https://www.nature.com/articles/s41586-022-05172-4"
+      ]
+    ]
+  }
+]
