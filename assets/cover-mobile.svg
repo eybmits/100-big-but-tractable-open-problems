@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="170" viewBox="0 0 540 170" role="img" aria-labelledby="name">
+  <title id="name">AI for Open Problems</title>
+  <defs><clipPath id="frame"><rect width="540" height="170" rx="10"/></clipPath></defs>
+  <g clip-path="url(#frame)" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <rect width="540" height="170" fill="#1c40c8"/>
+      <g transform="translate(420 121) scale(.54) rotate(-17)" fill="none" stroke-width="2.45">
+      <ellipse transform="rotate(-47)" rx="266" ry="94" stroke="#ccfcfd"/>
+      <ellipse transform="rotate(-41.88)" rx="266" ry="93.73" stroke="#91deff"/>
+      <ellipse transform="rotate(-36.75)" rx="266" ry="92.93" stroke="#91deff"/>
+      <ellipse transform="rotate(-31.63)" rx="266" ry="91.64" stroke="#91deff"/>
+      <ellipse transform="rotate(-26.5)" rx="266" ry="89.9" stroke="#91deff"/>
+      <ellipse transform="rotate(-21.38)" rx="266" ry="87.78" stroke="#91deff"/>
+      <ellipse transform="rotate(-16.25)" rx="266" ry="85.36" stroke="#91deff"/>
+      <ellipse transform="rotate(-11.13)" rx="266" ry="82.73" stroke="#ccfcfd"/>
+      <ellipse transform="rotate(-6)" rx="266" ry="80" stroke="#91deff"/>
+      <ellipse transform="rotate(-0.88)" rx="266" ry="77.27" stroke="#91deff"/>
+      <ellipse transform="rotate(4.25)" rx="266" ry="74.64" stroke="#91deff"/>
+      <ellipse transform="rotate(9.38)" rx="266" ry="72.22" stroke="#91deff"/>
+      <ellipse transform="rotate(14.5)" rx="266" ry="70.1" stroke="#91deff"/>
+      <ellipse transform="rotate(19.63)" rx="266" ry="68.36" stroke="#91deff"/>
+      <ellipse transform="rotate(24.75)" rx="266" ry="67.07" stroke="#ccfcfd"/>
+      <ellipse transform="rotate(29.88)" rx="266" ry="66.27" stroke="#91deff"/>
+      <ellipse transform="rotate(35)" rx="266" ry="66" stroke="#91deff"/>
+      <ellipse transform="rotate(40.13)" rx="266" ry="66.27" stroke="#91deff"/>
+      <ellipse transform="rotate(45.25)" rx="266" ry="67.07" stroke="#91deff"/>
+      <ellipse transform="rotate(50.38)" rx="266" ry="68.36" stroke="#91deff"/>
+      <ellipse transform="rotate(55.5)" rx="266" ry="70.1" stroke="#91deff"/>
+      <ellipse transform="rotate(60.63)" rx="266" ry="72.22" stroke="#ccfcfd"/>
+      <ellipse transform="rotate(65.75)" rx="266" ry="74.64" stroke="#91deff"/>
+      <ellipse transform="rotate(70.88)" rx="266" ry="77.27" stroke="#91deff"/>
+      <ellipse transform="rotate(76)" rx="266" ry="80" stroke="#91deff"/>
+      <ellipse transform="rotate(81.13)" rx="266" ry="82.73" stroke="#91deff"/>
+      <ellipse transform="rotate(86.25)" rx="266" ry="85.36" stroke="#91deff"/>
+      <ellipse transform="rotate(91.38)" rx="266" ry="87.78" stroke="#91deff"/>
+      <ellipse transform="rotate(96.5)" rx="266" ry="89.9" stroke="#ccfcfd"/>
+      <ellipse transform="rotate(101.63)" rx="266" ry="91.64" stroke="#91deff"/>
+      <ellipse transform="rotate(106.75)" rx="266" ry="92.93" stroke="#91deff"/>
+      <ellipse transform="rotate(111.88)" rx="266" ry="93.73" stroke="#91deff"/>
+      <ellipse transform="rotate(117)" rx="266" ry="94" stroke="#91deff"/>
+    <circle r="24" fill="#b3f4ff"/>
+  </g>
+      <text x="22" y="71" font-size="49" font-weight="bold" letter-spacing="-2.25" fill="#f5fbff">AI for Open<tspan x="22" dy="48">Problems</tspan></text>
+  </g>
+</svg>

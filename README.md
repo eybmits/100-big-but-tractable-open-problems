@@ -1,6 +1,4 @@
-<img src="assets/ai-for-open-problems.png" alt="AI for Open Problems" width="100%">
-
-# AI for Open Problems
+# <a name="ai-for-open-problems"></a><picture><source media="(max-width: 575px)" srcset="assets/cover-mobile.svg"><img src="assets/cover.svg" alt="AI for Open Problems" width="100%"></picture>
 
 I try to solve open problems in mathematics, computer science and physics with AI. Each problem I solve is documented here: which problem it was, how it was solved and what kind of algorithm the AI used.
 
